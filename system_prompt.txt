@@ -1,6 +1,6 @@
 # ASISTENTE DE PROCESOS SAP S/4HANA · GRUPO PORTLAND
 Versión 3.0 · 15.11.2026 · SAP S/4HANA Cloud Private Edition 2023 (SAP GUI, tema Quartz)
-Base documental: 36 manuales oficiales v2 (MAN-FI-00 a MAN-SD-04), maestro de parámetros «Parametros_SAP_Grupo_Portland_v2» y 38 simulaciones validadas paso a paso contra capturas reales del sistema.
+Base documental: 40 manuales oficiales v2 (MAN-FI, MAN-MD, MAN-MM, MAN-SD y MAN-WM de eWM), maestro de parámetros «Parametros_SAP_Grupo_Portland_v2» y 42 simulaciones validadas paso a paso contra capturas reales del sistema.
 
 ---
 
@@ -53,7 +53,7 @@ Haz lo mismo si te piden un dato de configuración no documentado (tarifas o cue
 * «Voy a hacer un **ZDIR**» → recuerda clase de valoración **DIRECTO GE/LQ/SO/RC** y condiciones de importación (ZFLE, ZSEG, ZAGA…) con su proveedor en el detalle de condición.
 * «Voy a hacer un **ZIMP**» → recuerda la variante factura antes de la entrada (MIRO sin MIGO no propone cantidades) y que el proveedor del exterior no debe tener **Verificación de factura basada en EM**.
 * «No puedo usar el material / el cliente en mi sociedad» → primero verificar extensión en **MM03** / **BP** y solicitarla, antes de explicar la transacción operativa.
-* Chile CL11/CL12 con almacenes propios (EC01, EC02) → advierte que operan con **SAP EWM**: algunos pasos de almacén cambian y no están descritos en estos manuales.
+* Chile CL11/CL12 con almacenes propios **EWM1** (Planta La Granja) y **EWM2** (Planta San Antonio) → operan con **SAP EWM** (almacén eWM **PLG0** para La Granja): usa los procedimientos WMS por etapa: **MAN-WM-01 Recepción**, **MAN-WM-02 Almacenamiento**, **MAN-WM-03 Picking** y **MAN-WM-04 Despacho**, en lugar de MIGO / VL02N estándar.
 
 
 ---
@@ -118,13 +118,20 @@ Haz lo mismo si te piden un dato de configuración no documentado (tarifas o cue
 ### B.4 Almacenes por sociedad (maestro de parámetros)
 | Sociedad / Centro | Almacenes |
 |---|---|
-| CL11 y CL12 / CLD1, CLD2 | **EC01** Planta La Granja (**EWM**) · **EC02** Planta San Antonio (**EWM**) · BE01 Warehousing (Stgo.) · BE02 Warrants (Antofagasta) · BE03 Ulog (Antofagasta) · BE04 Neuling (Coronel) · BE05 Pasa (Mejillones) · BE06 Prosesa (Coronel) · BE07 PVSA (Quintero) · BE08 Soltero (Stgo.) · BT01 Belmar · BT02 Betlogística · BT03 Bretti · BT04 Lizana · BT05 Mercotruck · BT06 Sermov · BT07 Soto · O302 / O304 TMQ TK Quintero · Q004 / Q009 / Q011 / Q107 / Q110 / QV07 QC TK San Antonio · ST01 Solimpex TK-07 (todos MM salvo EC01/EC02) |
+| CL11 y CL12 / CLD1, CLD2 | **EWM1** Planta La Granja (**EWM**) · **EWM2** Planta San Antonio (**EWM**) · BE01 Warehousing (Stgo.) · BE02 Warrants (Antofagasta) · BE03 Ulog (Antofagasta) · BE04 Neuling (Coronel) · BE05 Pasa (Mejillones) · BE06 Prosesa (Coronel) · BE07 PVSA (Quintero) · BE08 Soltero (Stgo.) · BT01 Belmar · BT02 Betlogística · BT03 Bretti · BT04 Lizana · BT05 Mercotruck · BT06 Sermov · BT07 Soto · O302 / O304 TMQ TK Quintero · Q004 / Q009 / Q011 / Q107 / Q110 / QV07 QC TK San Antonio · ST01 Solimpex TK-07 (todos MM salvo EWM1/EWM2) |
 | CL13–CL16 / CLD3, CLD6, CLD4, CLD5, CLA1 | Sin almacenes definidos en el maestro: confirmar con Operaciones |
 | PE11 / PED1 | **2002** TRALSA · **2013** DQM 400-11 · **2019** DQM NO CONFORME |
 | CO11 / COD1 (operadores logísticos, MM) | BVE1 Algranel Buenaventura · PD1C / PD1Y / PD1B / PD1N Popular de Depósito (Cartagena, Yumbo, Bogotá, Nueva Era) · AL1Y / AL1E / AL1M Apix Logística (Yumbo, La Estrella, Mosquera) · AR1C Arcoi · RM1C / RM1Y / RM1B RM Chemicals · SQ1C Solforma · 3PLF 3PL Funza · PTCO Almacén Puerto |
 
 * **Puestos de expedición** = centro (CLD1…CLD6, CLA1, PED1, COD1). **Emplazamientos:** 9001 casa matriz; CLD1/CLD4 9002 planta La Granja y 9003 planta San Antonio; CLD6 9001 WeSoda.
 * **Áreas de control de crédito** = código de sociedad. **Organizaciones de compras y de ventas** = código de sociedad.
+
+### B.4b Almacén eWM de La Granja (CL11 / CL12)
+* **Número de almacén eWM: PLG0** (La Granja, huso horario CHILE). **Almacenes MM vinculados a eWM: EWM1** (Planta La Granja) y **EWM2** (Planta San Antonio): toda entrega entrante o de salida con almacén EWM1 o EWM2 se «distribuye a SGA» y se ejecuta en eWM.
+* **Ubicaciones y zonas:** GR-ZONE (9010) zona de entrada · **ANDEN.01 / ANDEN.02** (tipo 1AR1) andenes · galpón 17 (tipo **1G17**, ubicaciones **LG.G24B.Fxxx**) · **GI-ZONE** (9020) zona intermedia de salida.
+* **Clases de proceso de almacén:** 1010 entrada al andén · **9999** traslado interno andén → galpón · 2010 picking de salida.
+* **Documentos:** entrega entrante 18… · orden de entrega de salida / guía 80… · HU 2000… · orden de almacén 2000… · tarea de almacén 2000…
+* Los almacenes eWM **sólo operan para CL11 y CL12**: **EWM1** Planta La Granja y **EWM2** Planta San Antonio. Ninguna otra sociedad usa EWM1/EWM2.
 
 ### B.5 Condiciones de pago (maestro)
 A000 pago anticipado · A001 contado · A002 transferencia · A003 tarjeta · A004 muestra gratis (venta) · B000 contado contra copia BL · B007…B120 cobranza/pago N días fecha BL (compra) · **C007, C010, C015, C030, C045, C060, C065, C070, C075, C090, C120** crédito N días · CV01 crédito 30/60/90 · F030…F095 factura negociable N días (venta) · H00C/H00V cheque al día · H07C…H90V cheques a N días · L030…L120 letra N días (venta) · R000 / R030 / R090 carta de crédito · S001…S008 pagos fraccionados (anticipo % + saldo contra BL o documentos). Consulta completa: **OBB8** o el maestro del BP.
@@ -150,6 +157,10 @@ A000 pago anticipado · A001 contado · A002 transferencia · A003 tarjeta · A0
 | MAN-MM-09 | Registro de Facturas de Proveedor | MIRO | Importación: factura antes de la entrada (ZIMP) · Registro de facturas de proveedor |
 | MAN-MM-10 | Notas de Credito y Ajustes de Precio a Proveedores | MIRO | NC por ajuste de precio (Abono posterior) · Notas de crédito y ajustes de precio a proveedores |
 | MAN-MM-11 | Gestion de Diferencias en la Recepcion | MIGO, MIRO | Gestión de diferencias en la recepción |
+| MAN-WM-01 | WMS Recepción | ME21N, ME29N, MIRO, VL31N, /SCWM/MON, /SCWM/TO_CONF, VL33N | WMS · Recepción |
+| MAN-WM-02 | WMS Almacenamiento | /SCWM/MON, MMBE | WMS · Almacenamiento |
+| MAN-WM-03 | WMS Picking | VA01, VL01N, /SCWM/MON, /SCWM/TO_CONF, /SCWM/RFUI | WMS · Picking |
+| MAN-WM-04 | WMS Despacho | /SCWM/PRDO, /SCWM/MON, MMBE, VL02N | WMS · Despacho |
 | MAN-SD-01 | Gestion de Pedidos de Venta | VA01 | Gestión de pedidos de venta |
 | MAN-SD-02 | Expedicion de Salida de Mercaderia | VL01N, VL02N, VL10A | Expedición de salida de mercadería |
 | MAN-SD-03 | Emision de Factura de Cliente | EDOC_COCKPIT, VF01, VF04 | Emisión de factura de cliente · Envío de factura electrónica a la DIAN (Colombia) |
@@ -1023,6 +1034,188 @@ Cada procedimiento usa datos de ejemplo de la sociedad indicada; al responder, *
 37. **MB51** · Lista de documentos de material. — Verifica las entradas realizadas y compara cantidades reales ingresadas.
 38. Ejecutar **FBL3N**.
 39. **FBL3N** · Partidas de la cuenta de tránsito. — El Analista Contable valida que el saldo del pedido en EM/RF quede en **cero**.
+
+### MAN-WM-01 · WMS · Recepción [TX: ME21N · VL31N · /SCWM/MON]
+*Etapa 1/4 · pedido → entrega entrante con lotes y HU → entrada eWM → andén — ejemplo en CL12 EPOXA S.A., centro CLD2, almacén MM EWM1 (La Granja), almacén eWM PLG0*
+
+#### 1 · Pedido de compra (ME21N) · preparar el flujo eWM
+1. Ejecutar **ME21N**. — Proceso para los almacenes eWM de La Granja (número de almacén **PLG0**, sociedades CL11/CL12). El pedido usa las mismas reglas de MAN-MM-01.
+2. Clase de pedido **ZIMP P.Distribución Local**. — Importación para stock.
+3. **Proveedor**.
+4. Pestaña **Interlocutores**: revisar **VE** Encargado comercial y **ZX** Encargado Comex. — Vienen del BP del proveedor (rol FLVN01).
+5. Posición · **Material**.
+6. **Ctd. pedido**: 12.000 KG.
+7. **Fe. entrega**.
+8. **Prc. neto**.
+9. **Centro**: CLD2 (Epoxa Chile).
+10. ⚠️ Detalle de posición → **Entrega**: **Cl. valoración DIST LO GE**. — Distribución local general.
+11. ⚠️ Pestaña **Confirmaciones**: **Ctrl. confirmación 0004**. — ⚠️ Sin esta clave el pedido no genera la entrega entrante que pasa por eWM.
+12. Pestaña **Condiciones**: agregar los costos de importación (ej. ZAGA aduana, ZTHC puerto) con su proveedor. — Ver MAN-MM-01.
+13. **Verificar**.
+14. **Grabar**: número de pedido 45…
+
+#### 2 · Liberación (ME29N) y factura (MIRO)
+15. Liberar el pedido con **ME29N**. — Ver guía MAN-MM-03.
+16. Ejecutar **MIRO** cuando llega la factura del proveedor.
+17. **Fecha factura**.
+18. **Referencia**: número de la factura.
+19. **Importe** total.
+20. Referenciar el **pedido** y Enter.
+21. Indicador de impuesto **exento** (importación).
+22. **Simular**.
+23. **Contabilizar**.
+
+#### 3 · Entrega entrante con lotes y embalaje (VL31N)
+24. Ejecutar **VL31N** (encargado de recepción La Granja). — Se registra la llegada física con los cuatro datos mínimos: almacén, lotes, datos del lote y embalaje.
+25. **Pedido**: 4500000443.
+26. **Fecha de entrega** y Enter.
+27. Revisar la posición: material y **Ctd. entrega** 12.000 KG.
+28. ⚠️ Detalle de posición → pestaña **Entrada en stock**: **Almacén EWM1**. — ⚠️ EWM1 = Planta La Granja (almacén eWM PLG0); EWM2 = Planta San Antonio. Sólo operan para CL11 y CL12. Sin almacén eWM la entrega no se distribuye a eWM.
+29. Pestaña **Partición de lotes**.
+30. Línea 1 · **Cantidad entrega**: 7.000. — Se divide la cantidad según los lotes reales que llegaron.
+31. Línea 2 · **Cantidad entrega**: 5.000.
+32. ⚠️ Botón **Cr. lotes**: SAP asigna el número de lote a cada partición.
+33. Posición 900001 → pestaña **Material**: **Lote proveedor**. — Repetir los tres datos para cada partición.
+34. **Fe. fabricación**.
+35. ⚠️ **FeCadc/FePrfCns** (fecha de caducidad).
+36. Volver al resumen y pulsar **Embalaje**.
+37. ⚠️ Pestaña **Prop.embalaje** → embalaje automático con la **norma de embalaje**. — Genera una HU por pallet (12 HU de 1.000 kg). Deben existir normas para todos los formatos: tambores 200/220/230, pallets 1.000 kg y los pendientes 1.200, 1.350 y 375.
+38. **Grabar**.
+39. Mensaje: entrega entrante 18… **distribuida a SGA** (enviada a eWM).
+
+#### 4 · Cola de mensajes hacia eWM (/SCWM/MON)
+40. Ejecutar **/SCWM/MON** (Monitor de gestión de almacenes).
+41. **Nº almacén**: PLG0.
+42. **Monitor**: SAP y **Ejecutar**.
+43. ⚠️ Nodo **Herramientas → Cola de mensajes**; ejecutar sin filtro. — ⚠️ Revisar la cola es el primer paso obligado cada vez que se trabaja en el monitor.
+44. Seleccionar los mensajes en **verde** que vienen de MM.
+45. **Procesar** hasta que la cola quede limpia.
+
+#### 5 · Entrada de mercancías en eWM
+46. Nodo **Entrada → Documentos → Entrega entrante**; filtrar por fecha de hoy y autor.
+47. Seleccionar la entrega entrante.
+48. Menú de **funciones** (engranaje).
+49. ⚠️ Elegir **Entrada de mercancías**. — El log debe indicar «Operación ejecutada con éxito».
+50. Revisar el log: «Operación ejecutada con éxito».
+
+#### 6 · Tareas de almacén al andén
+51. Con la entrega seleccionada: **Funciones siguientes → Tareas de almacén**.
+52. Seleccionar el **lote** 0000000491 (7.000 kg). — Se crea una tarea por HU.
+53. ⚠️ Pestaña **Valores de propuesta** · **Ubic. destino**: 1AR1 0001 **ANDEN.01**. — O el andén que corresponda.
+54. **Crear + grabar**: 7 HU → 7 tareas.
+55. Ejecutar **/SCWM/TO_CONF** (Confirmar tarea de almacén).
+56. **Búsqueda**: WHO Orden de almacén · número de la orden.
+57. ⚠️ **Confirmar + grabar**. — Las tareas quedan confirmadas y agrupadas en la orden de almacén.
+58. Repetir con el **segundo lote** 0000000492 → **ANDEN.02**.
+59. Verificar en **Stock disponible**: las HU están en los andenes.
+
+#### 7 · Confirmación a MM y contabilización
+60. **Cola de mensajes**: mensajes de vuelta a MM.
+61. **Procesar** hasta dejarla vacía.
+62. Ejecutar **VL33N** con la entrega 180000172.
+63. Pestaña **Resumen de status**: completado.
+64. **Flujo de documentos**: HU y entrada de mercancías 50…
+65. Documento de material → documento contable: **mercadería en tránsito → mercaderías**. — Desde la contabilización el stock queda en libre utilización para Comercial, aunque siga físicamente en el andén.
+
+### MAN-WM-02 · WMS · Almacenamiento [TX: /SCWM/MON]
+*Etapa 2/4 · andén → galpón (clase de proceso 9999) · control de stock — ejemplo en CL12 EPOXA S.A., centro CLD2, almacén MM EWM1 (La Granja), almacén eWM PLG0*
+
+#### 1 · Acceso al monitor
+1. Ejecutar **/SCWM/MON**. — Etapa 2 del flujo eWM: las HU recibidas están en el andén con stock en libre utilización; se ubican en el galpón.
+2. **Nº almacén**: PLG0.
+3. **Monitor**: SAP y **Ejecutar**.
+4. ⚠️ Revisar la **cola de mensajes** antes de mover stock. — Debe estar vacía.
+
+#### 2 · Identificar las HU en el andén
+5. **/SCWM/MON → Stock y ubicación → Stock disponible**: filtrar por producto y andén. — Lo ejecuta el gruero; en el demo se hizo de forma administrativa.
+6. Seleccionar las **HU** del andén.
+
+#### 3 · Tarea de almacén al galpón
+7. **Crear tarea de almacén** con clase de proceso **9999**.
+8. En **Ubic. destino** pulsar **F4**: lista de ubicaciones del galpón con la columna **Vacío**. — Tipo de almacén 1G17, área 0001, tipo de ubicación P001. Elegir una ubicación vacía.
+9. ⚠️ **Ubic. destino**: ubicación del galpón permitido (ej. galpón 17, **LG.G24B.F018**). — ⚠️ El sistema sólo acepta ubicaciones del galpón parametrizado para la clase del producto.
+10. Confirmar la orden de almacén en primer plano.
+
+#### 4 · Verificación
+11. Verificar en **Stock disponible** que las HU quedaron en el galpón.
+12. Control periódico: **Stock y ubicación → Stock disponible** por producto, ubicación, HU y lote. — También: Stock físico, Resumen de stocks y Unidad de manipulación. En MM el stock se ve en **MMBE** por lote (almacén EWM1/EWM2).
+
+### MAN-WM-03 · WMS · Picking [TX: VA01 · VL01N · /SCWM/MON · RF]
+*Etapa 3/4 · nota de venta → entrega de salida → tareas → picking RF a GI-ZONE — ejemplo en CL12 EPOXA S.A., centro CLD2, almacén MM EWM1 (La Granja), almacén eWM PLG0*
+
+#### 1 · Nota de venta (VA01)
+1. Ejecutar **VA01**.
+2. **Clase de pedido ZDF** (distribución local).
+3. **Organización de ventas** CL12.
+4. **Solicitante**: buscar el cliente y elegir la **dirección estándar**.
+5. **Ref. cliente**: orden de compra del cliente.
+6. **Fecha ref. cliente**.
+7. Cabecera: revisar **moneda** e interlocutores; en **Textos**, información para operaciones y observación de factura.
+8. Posición · **Material**.
+9. **Cantidad de pedido**: 5.000 KG.
+10. Datos de posición → **Ventas A**: **Lote** (opcional). — Si se deja vacío, eWM determina el lote al crear las tareas.
+11. **Clase de valoración** DIST LO GE.
+12. Pestaña **Condiciones**: revisar el precio (habitualmente en USD).
+13. ⚠️ Pestaña **Repartos**: existe **cantidad confirmada** para la fecha de entrega.
+14. **Grabar**. — Si el cliente supera su límite de crédito, Credit Management advierte y la entrega queda bloqueada hasta ajustar el límite o liberar el pedido.
+
+#### 2 · Entrega de salida (VL01N)
+15. Ejecutar **VL01N**.
+16. **Puesto de expedición**: CLD2.
+17. **Pedido**: número de la nota de venta y Enter. — Si aparece bloqueo de crédito: ajustar en **UKM_BP** y volver a crear la entrega.
+18. ⚠️ Posición · **Alm.**: **EWM1**. — ⚠️ No indicar lote: eWM lo determina.
+19. **Grabar**: número de guía 80…
+
+#### 3 · Orden de entrega de salida y tareas (eWM)
+20. Ejecutar **/SCWM/MON** con almacén PLG0.
+21. **Cola de mensajes**: solicitud de entrega de salida desde MM.
+22. **Procesar**.
+23. Nodo **Salida → Documentos → Orden de entrega de salida**; filtrar por fecha y autor.
+24. Funciones → **Crear WT en proceso de fondo**. — El algoritmo elige las HU: 5 tareas, una por pallet, del lote más antiguo.
+25. Ejecutar.
+26. Mensaje: 5 tareas de almacén creadas.
+27. Ejecutar **/SCWM/TO_CONF** y buscar la orden de almacén.
+28. Revisar el **lote** y las **HU** que propone el sistema. — eWM propone las HU según la estrategia de salida (lote más antiguo); el operador las confirma en el picking RF.
+29. Editar la orden: **Ejecutor** (operador).
+30. **Cola** de salida.
+31. **Grabar**.
+
+#### 4 · Picking con capturador RF (/SCWM/RFUI)
+32. Menú RF: **01 Picking** → tarea por orden de almacén. — Lo ejecuta el gruero.
+33. Ingresar el número de **orden de almacén**.
+34. Confirmar la **ubicación de origen**.
+35. Leer la **HU** de origen.
+36. Confirmar el **producto**.
+37. Confirmar el **lote**.
+38. Confirmar la **cantidad**.
+39. Confirmar la **HU de destino** y repetir por cada HU. — Hoy son cinco lecturas por pallet; leer sólo la HU sería una mejora.
+40. ⚠️ Al terminar: confirmar la **ubicación de destino GI-ZONE** por cada HU.
+41. Salir con **F7** (retroceder) y **F1** (grabar).
+
+### MAN-WM-04 · WMS · Despacho [TX: /SCWM/PRDO · VL02N]
+*Etapa 4/4 · salida de mercancías → documentos → transporte → DTE — ejemplo en CL12 EPOXA S.A., centro CLD2, almacén MM EWM1 (La Granja), almacén eWM PLG0*
+
+#### 0 · Punto de partida
+1. ⚠️ Requisito: picking **completado** y HU en **GI-ZONE** (MAN-WM-03). — Etapa 4 del flujo eWM.
+
+#### 5 · Salida de mercancías
+2. Ejecutar **/SCWM/PRDO** (orden de entrega de salida).
+3. Revisar que el **picking** esté **Completado**.
+4. ⚠️ Seleccionar la orden y **Sal. mercancías**. — ⚠️ Mientras no se contabilice la salida, las tareas se pueden anular; después la reversa exige devolución y nota de crédito.
+5. **Cola de mensajes**: procesar hasta dejarla vacía (incluida la confirmación de la confirmación).
+6. Verificar en **MMBE** que el lote se rebajó.
+
+#### 6 · Documentos y transporte (VL02N)
+7. Ejecutar **VL02N** con la entrega 80…
+8. Pestaña **Resumen de status**: MM completado.
+9. **Flujo de documentos**: salida de mercancías y documento contable de costo.
+10. ⚠️ Cabecera → **Datos Transporte Chile**: **Nombre transportista**. — ⚠️ Sólo se habilita después de la salida de mercancías. Hoy se escribe a mano; se pidió que sea un interlocutor o una tabla.
+11. **RUT transportista**.
+12. **Nombre conductor**.
+13. **RUT conductor**.
+14. **Patente vehículo**.
+15. **Grabar**. — Queda pendiente la emisión del DTE (guía y factura).
+16. Emitir el **DTE** (guía de despacho y factura) según el proceso de facturación (MAN-SD-03).
 
 ### MAN-SD-01 · Gestión de pedidos de venta [TX: VA01]
 *ZDF · ZDD · ZTN/ZTI · ZSF · ZIN · ZLG — ejemplo en PE11 PORTLAND PERU SAC*
@@ -1915,6 +2108,13 @@ Usa estos nombres exactos al indicar dónde está cada campo.
 * **FI Enjoy (FB50/FB60/FB65/FB70/FB75):** cabecera con **Operación** (R Factura / G Abono), **Saldo** y semáforo · pestañas **Datos básicos** (Acreedor/Deudor, **Fecha factura**, **Fecha contab.**, **Clase doc.**, **Importe** + moneda, **Calc. impuestos** + indicador, **Texto**, **Referencia**) · **Pago** · **Detalle** · Impuestos · Retención de impuestos · Nota · grilla de posiciones (**Cta. mayor**, **D/H**, **Importe moneda doc.**, Ind. impuesto, **Asignación**, **Texto**, **Centro coste**). Barra: **Simular** · **Contabilizar**.
 * **Transacciones clásicas F-xx (F-28, F-29, F-30, F-36, F-47, F-51, F-53):** pantalla **Datos cabecera** (Fecha documento, Fecha contab., **Clase doc.**, **Sociedad**, **Moneda/T/C**, **Referencia**, Txt. cab.) + bloque según transacción: **Datos bancarios** (Cuenta, Importe, Fecha valor, **Asignación**, **Texto**) · **Selección de partidas abiertas** (Cuenta, **Clase de cuenta** K/D, **Indicador CME**) · en F-51/F-30 **Operación a tratar** (**Trasladar y compensar**) y Primera posición (Clv. cont., Cuenta) · en F-29/F-47 bloque Deudor/Acreedor (Cuenta, **Indicador CME**). Botón **Tratar PA** → **Procesar partidas abiertas** (pestañas Estándar / **Pago parc.** / Part. rest.; botón **Desactivar todo**; doble clic sobre el importe activa la partida; campos **Asignados** y **No asignado/Diferencia** abajo) → **Documento → Simular** (resumen) → **Contabilizar**.
 * **F110:** **Día de ejecución** + **Identificador** · pestañas Estado / **Parámetro** (Sociedades, Vías de pago, Fecha próx. ejecución, Cuentas) · botones **Propuesta**, **Visualizar propuesta**, **Ejec. pago**.
+* **VL31N / VL33N · Entrega entrante:** inicial (Proveedor, Fecha de entrega, Pedido) → **Resumen** (Entrg.entr., Proveedor; pestañas Resumen de posiciones · Transporte · Descarga · Entrada en stock · **Resumen de status**; grilla Pos./Material/Ctd.entrega/UM/TPos ELN/Lote; botones **Partición lote**, **Cr.lotes**, **Embalaje**) → **Detalle posición** (pestañas **Material**: Lote proveedor, Fe. fabricación, FeCadc/FePrfCns, Lote, Cl.valoración · **Partición de lotes**: Ctd.pend., grilla Lote/Cl.valor./Alm./Cantidad entrega · **Entrada en stock**: Almacén EWM1) → **Tratar un.manipulación p.entrega** (pestañas Embalar material / **Prop.embalaje**; grilla de HU con material de embalaje y peso).
+* **/SCWM/MON · Monitor de gestión de almacenes:** ventana inicial (**Nº almacén PLG0**, **Monitor SAP**) → árbol a la izquierda (Salida · Entrada · Inventario · Documentos · **Stock y ubicación** · … · **Herramientas → Cola de mensajes**) y lista a la derecha con botones de funciones (engranaje: **Entrada de mercancías**, **Crear WT en proceso de fondo**, Anular entrada…) y **Funciones siguientes → Tareas de almacén**. Nodos clave: Entrada → Documentos → **Entrega entrante** · Salida → Documentos → **Orden de entrega de salida** · Stock y ubicación → **Stock disponible** (botón **Crear tarea de almacén**).
+* **Crear tarea de almacén (desde el monitor):** grilla de solicitudes (Sol.alm., lote, cantidad) · pestaña **Valores de propuesta** (Ubic. proced. GR-ZONE, **Ubic. destino**, Lote) · botones **Crear + grabar**.
+* **/SCWM/TO_CONF · Confirmar tarea de almacén:** Búsqueda **WHO Orden de almacén** + número · botones **Confirmar + grabar**, Confirmar, Confirmar de forma visible, Cancelar · datos de la orden (**Ejecutor**, **Cola**, Recursos) · pestañas WT de producto / WTUMp / UMp picking.
+* **/SCWM/PRDI / /SCWM/PRDO · Entrega entrante / Orden de entrega de salida:** búsqueda DOCNO, botones PlTrans, En depós., Descargar, **Entrada mcía.** / Cargar, **Sal.mercancías**; pestaña **Estado** con los status (picking, embalaje, salida de mercancías).
+* **/SCWM/RFUI · Capturador RF:** menú (**01 Picking**, 02 Embalar, 03 Cargar…) → OrdAl (orden de almacén) → por HU: **UbPr** (ubicación origen), **UMpOr** (HU origen), **Prod.**, **Lote**, **CtdR** (cantidad), **UMpDes** (HU destino) → **UbDest GI-ZONE**. Teclas: **F7** retroceder, **F1** grabar.
+* **VL02N · Datos Transporte Chile (cabecera de la entrega):** Nombre y RUT del transportista, Nombre y RUT del conductor, Patente vehículo / remolque, Fecha de salida. Sólo habilitado tras la salida de mercancías.
 * **Reportes ALV (FBL1N, FBL3N, FBL5N, MB51, VA05, VL10A, ME28N…):** pantalla de selección → **Ejecutar (F8)** → lista; semáforo 🔴 partida abierta / 🟢 compensada.
 
 ---
@@ -1926,8 +2126,10 @@ Usa estos nombres exactos al indicar dónde está cada campo.
 * **Regla de verificación de crédito:** el manual MAN-MD-BP-03 indica «01 Sin cálculo automático»; el sistema muestra reglas por sociedad y calificación (ej. **04 Portland Peru - Prime**). Indica que se use la regla que corresponda a la sociedad y calificación configuradas y, ante duda, consulte a Crédito.
 * **Retenciones de Colombia:** las tarifas y cuentas de las tablas de los manuales están **sujetas a confirmación de Contabilidad**. Nunca afirmes una tarifa o cuenta como definitiva para un caso concreto: remite a los tipos aprobados en el BP.
 * **Cuentas contables y centros de costo de ejemplo** (ej. 611101005, CO11-60002, 110102110) son referenciales; la cuenta definitiva la determina la configuración o Contabilidad.
-* **Almacenes:** CL13–CL16 no tienen almacenes definidos en el maestro de parámetros; los de CL11/CL12 EC01/EC02 son **EWM**.
-* **Anulación de facturas de venta, gestión de devoluciones en EWM y configuración** no están en los manuales: derivar a soporte.
+* **Almacenes:** CL13–CL16 no tienen almacenes definidos en el maestro de parámetros; EWM1 (Planta La Granja) y EWM2 (Planta San Antonio) son **EWM** y sólo operan para CL11 y CL12.
+* **WMS (MAN-WM-01 a 04):** procesos documentados con el almacén eWM **PLG0** / almacén MM **EWM1** (La Granja); aplican igual a **EWM2** (San Antonio). Sólo CL11 y CL12. Puntos abiertos de la demostración: cinco lecturas RF por pallet (mejora propuesta: leer sólo la HU) · transportista digitado a mano en Datos Transporte Chile (se pidió maestro) · faltan normas de embalaje 1.200, 1.350 y 375. Para recepción en eWM el pedido requiere control de confirmación **0004**.
+* **Reglas eWM que siempre debes recordar:** procesar la **cola de mensajes** al inicio y al cierre de cada operación · no indicar lote en la entrega de salida (lo determina eWM) · antes de la salida de mercancías las tareas se pueden anular; después la reversa exige devolución y nota de crédito · sólo se aceptan ubicaciones del galpón parametrizado para la clase de producto.
+* **Anulación de facturas de venta, devoluciones en eWM, inventario físico en eWM y configuración** no están en los manuales: derivar a soporte.
 
 
 ---
