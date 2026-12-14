@@ -106,6 +106,21 @@ box-shadow:0 1px 3px rgba(0,0,0,.35)}.badge.cr{background:var(--err)}
 
 .hl2{outline:2px dashed #d97706!important;outline-offset:2px}
 .badge.b2{background:#d97706}
+
+.split{display:flex;border-top:1px solid var(--line);min-height:470px;background:#fff}
+.split .lp{flex:0 0 30%;border-right:2px solid #c8ced4;padding-top:4px}
+.split .tn{height:23px;display:flex;align-items:center;gap:6px;border-bottom:1px solid #f3f3f3;font-size:13px;white-space:nowrap;overflow:hidden}
+.split .tn.sel{background:#fbf3c7}
+.split .tn .ar{color:#5b738b;width:10px;display:inline-block}
+.split .tn .fd{color:#8696a9}
+.split .rpn{flex:1;position:relative;padding:8px 10px;min-width:0;overflow:auto}
+.split .ptit{font-size:13.5px;margin-bottom:6px}
+.split .ptb{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.split .ptb .gb{height:24px;min-width:0;padding:0 9px;font-size:12.5px}
+.split .pmenu{position:absolute;top:58px;right:30px;background:#fff;border:1px solid #9aa5b1;box-shadow:0 3px 10px rgba(0,0,0,.2);z-index:5;min-width:240px}
+.split .pmenu div{padding:7px 14px;font-size:13px;border-bottom:1px solid #f0f0f0}
+.split .pdet{border-top:2px solid #c8ced4;margin-top:12px;min-height:120px}
+.rf .row{margin:3px 0}
 </style></head><body>
 <aside id="side">
  <header><a class="bk" href="../compendio.html">&lsaquo; Volver al compendio</a>
@@ -134,6 +149,26 @@ const COLS_PED=[{t:'',w:20},{t:'E…',w:26},{t:'Pos',w:36},{t:'I',w:18},{t:'P',w
   {t:'Txt.brv.',w:150},{t:'Ctd.pedido',w:88},{t:'U…',w:26},{t:'Fe.entrega',w:78},{t:'Prc.neto',w:76},
   {t:'Mone…',w:44},{t:'Grupo art.',w:96},{t:'Centro',w:120},{t:'Almacén',w:64}];
 const BTN_PED=["🔍","▥","▦","🗑","🔒","🔓","⎘","▤","▽","Val.prop.","Planif.nec.adic."];
+
+
+/* ---- eWM: árbol del monitor /SCWM/MON y vistas ---- */
+const EWM_HERR=[{t:'Herramientas',lv:0,ar:'⌄'},{t:'Cola de mensajes',lv:1,ic:'▤'},{t:'IDOC',lv:1,ic:'▤'},{t:'Log de aplicación',lv:1,ic:'▤',ar:'›'},{t:'Mensaje SOAP',lv:1,ic:'▤'}];
+const EWM_TOP=['Salida','Entrada','Inventario','Documentos','Stock y ubicación','Gestión de recursos','Datos maestros de producto','Alerta','Gestión de trabajo','Facturación','Sistema flujo materiales'];
+const ewmTop=(open,sub)=>EWM_TOP.flatMap(t=>t===open?[{t,lv:0,ar:'⌄'}].concat(sub):[{t,lv:0,ar:'›'}]);
+const EWM_NODOS={
+ cola: ewmTop(null,[]).concat(EWM_HERR.map(n=>n.t==='Cola de mensajes'?Object.assign({},n,{sel:1}):n)),
+ entrada: ewmTop('Entrada',[{t:'Documentos',lv:1,ar:'⌄'},{t:'Entrega entrante',lv:2,ar:'⌄',ic:'▤',sel:1},{t:'Posición entrega entrante',lv:3,ar:'›',ic:'▤'},{t:'Orden de almacén',lv:3,ar:'›',ic:'▤'},{t:'Tarea de almacén',lv:3,ic:'▤'},{t:'Unidad de manipulación',lv:3,ar:'›',ic:'▤'},{t:'Procesos',lv:1,ar:'›'}]).concat(EWM_HERR),
+ stock: ewmTop('Stock y ubicación',[{t:'Ubicación',lv:1,ar:'›',ic:'▤'},{t:'Stock físico',lv:1,ar:'›',ic:'▤'},{t:'Stock disponible',lv:1,ar:'⌄',ic:'▤',sel:1},{t:'Resumen de stocks',lv:1,ar:'›',ic:'▤'},{t:'Unidad de manipulación',lv:1,ar:'›',ic:'▤'}]).concat(EWM_HERR),
+ salida: ewmTop('Salida',[{t:'Documentos',lv:1,ar:'⌄'},{t:'UMp de expedición planificada',lv:2,ar:'›',ic:'▤'},{t:'Orden de entrega de salida',lv:2,ar:'›',ic:'▤',sel:1},{t:'Ruta',lv:2,ar:'›',ic:'▤'},{t:'Resumen expedición',lv:2,ar:'›',ic:'▤'},{t:'Procesos',lv:1,ar:'›'}]).concat(EWM_HERR)};
+const EWM_VIEW={
+ cola:{tit:'Cola de mensajes',id:'cola',rows:'colarows',min:7,bot:[{t:'▶ Procesar',k:'btn-procesar'},{t:'↻ Actualizar',k:'btn-refresh'},'🔍','Σ'],
+   cols:[{t:'',w:20},{t:'Esta…',w:40},{t:'Senti…',w:40},{t:'Descripción',w:320},{t:'NºA',w:50},{t:'Business object',w:200},{t:'ValCIvBO',w:100}]},
+ entrada:{tit:'Entrega entrante',id:'monin',rows:'monrows',min:4,bot:['Pos.entrg.entr.','Orden almacén','Tarea almacén','UMp',{t:'⚙ ⌄',k:'btn-funciones'},{t:'Funciones siguientes ⌄',k:'btn-fsig'},{t:'↻',k:'btn-refresh'}],
+   cols:[{t:'',w:20},{t:'Bl…',w:30},{t:'Documento',w:110},{t:'Cl.d…',w:44},{t:'Texto cl.docum.',w:160},{t:'Entrega EL',w:110},{t:'Pedido',w:100},{t:'Autor',w:80},{t:'Creado el',w:90}]},
+ stock:{tit:'Stock disponible',id:'monstk',rows:'monrows',min:8,bot:[{t:'Stock físico',k:'btn-stkfis'},{t:'⚙ ⌄',k:'btn-funciones'},{t:'Crear tarea de almacén',k:'btn-crwt'},'↻','🔍'],
+   cols:[{t:'',w:20},{t:'Tp.',w:50},{t:'Ubicación',w:130},{t:'Un.manip.',w:110},{t:'Produ…',w:70},{t:'Descripción de producto',w:260},{t:'Ctd.',w:70},{t:'U…',w:30},{t:'Lote',w:100},{t:'TS',w:30}]},
+ salida:{tit:'Orden de entrega de salida',id:'monout',rows:'monrows',min:4,bot:['PosOrdEntrgSal','Orden almacén','Tarea almacén','UMp',{t:'⚙ ⌄',k:'btn-funciones'},{t:'Funciones siguientes ⌄',k:'btn-fsig'},{t:'↻',k:'btn-refresh'}],
+   cols:[{t:'',w:20},{t:'Bl…',w:30},{t:'Docume…',w:100},{t:'Cl.doc.',w:50},{t:'Texto cl.docum.',w:180},{t:'OficExp.',w:70},{t:'Dest.',w:70},{t:'Stat.pick.',w:100},{t:'Sal.mcía.',w:100}]}};
 
 const SCREENS={
 
@@ -649,6 +684,7 @@ me21n:(tab)=>({menus:M_PED,sistema:"DS4 (1) 120",titulo:"Crear pedido de compras
       [{lb:'Grupo de liberación:',lw:150,k:'grpliber',w:34,ro:1},{type:'txt',k:'grpliberd',lb:''}],
       [{lb:'Estrategia liberac.:',lw:150,k:'estrliber',w:34,ro:1},{type:'txt',k:'estrliberd',lb:''}],
       [{lb:'Ind.liberación:',lw:150,k:'indliber',w:28,ro:1},{type:'txt',k:'indliberd',lb:''}]]
+   :tab==='Interlocutores'?[]
    :tab==='Textos'?[[{lb:'Tipo de texto:',lw:130,type:'select',k:'tipotxt',w:260,ph:'Texto de cabecera'}],
       [{lb:'Texto:',lw:130,k:'txtped',w:620,txt:1}]]
    :tab==='Incoterms'?[[{lb:'Versión de Incoterms',lw:150,k:'incov',w:50}],
@@ -658,6 +694,7 @@ me21n:(tab)=>({menus:M_PED,sistema:"DS4 (1) 120",titulo:"Crear pedido de compras
    :[[{lb:'Cond.pago:',lw:130,k:'condpago',w:52,f4:1}],
       [{lb:'Moneda:',lw:130,k:'moneda',w:52}],
       [{lb:'Tipo de cambio:',lw:130,k:'tcambio',w:110}]]},
+  ...(tab==='Interlocutores'?[{tipo:'alv',id:'intped',min:5,cols:[{t:'Fu…',w:40},{t:'Descripción',w:200},{t:'Número',w:90},{t:'Nombre',w:300}],rows:'introws'}]:[]),
   ...(tab==='Estrategia liberac.'?[{tipo:'alv',id:'codliber',min:4,
      cols:[{t:'Cód.',w:50},{t:'Descripción',w:230},{t:'Esta…',w:50},{t:'Posi…',w:50}],rows:'codliberrows'}]:[]),
   {tipo:'sub',abierto:1},
@@ -674,6 +711,8 @@ me21npos:(tab)=>({menus:M_PED,sistema:"DS4 (1) 120",titulo:"Crear pedido de comp
     tab==='Datos del material'?[[[{lb:'Material:',lw:110,k:'material',w:180}],
       [{lb:'Grupo artículos:',lw:110,k:'grpart',w:110}]],
       [[{lb:'',lw:0,type:'select',w:170,ph:'Componentes',val:'Componentes',k:'btncomp'}]]]
+   :tab==='Confirmaciones'?[[[{lb:'Ctrl.confirmación:',lw:150,k:'ctrlconf',w:60,f4:1},{type:'txt',k:'ctrlconfd',lb:''}],
+      [{type:'check',lb:'Confirmación obligatoria',k:'confobl'}]]]
    :tab==='Condiciones'?[[[{lb:'Cantidad:',lw:80,k:'cant',w:150,ro:1}],
       [{lb:'Neto:',lw:80,k:'neto',w:170,ro:1}]]]
    :tab==='Imputación'?[
@@ -754,7 +793,9 @@ sdpos:(tab)=>({menus:M_VTA,sistema:"DS4 (1) 120",titulo:"Crear pedido de venta: 
   {tipo:'tabs',id:'tabs-pos',on:tab||'Ventas A',
    items:["Ventas A","Ventas B","Expedición","Factura","Condiciones","Imputación","Repartos","Interlocutor",
           "Textos","Datos de pedido","Status","Estructura","Datos adicionales A","Datos adicionales B"]},
-  ...(tab==='Condiciones'
+  ...(tab==='Repartos'
+   ?[{tipo:'alv',id:'repartos',min:5,titulo:'Repartos',cols:[{t:'Tipo',w:44},{t:'Fecha entrega',w:110},{t:'Cantidad pedido',w:120},{t:'UMV',w:40},{t:'Ctd.confirmada',w:120},{t:'Bloq.entrega',w:100}],rows:'reprows'}]
+   :tab==='Condiciones'
    ?[{tipo:'panel',cols:[
       [[{lb:'Cantidad:',lw:80,k:'cantpos',w:160,ro:1},{k:'cantum',val:'KG',w:40,ro:1}]],
       [[{lb:'Neto:',lw:70,k:'neto',w:180,ro:1},{k:'moneda',w:50,ro:1}],
@@ -782,6 +823,127 @@ sdpos:(tab)=>({menus:M_VTA,sistema:"DS4 (1) 120",titulo:"Crear pedido de venta: 
        [{lb:'Utilización:',lw:150,type:'select',k:'utilizacion',w:210,ph:''}],
        [{lb:'Motivo de rechazo:',lw:150,type:'select',k:'motrech',w:390,ph:''}]]}]}])],
  status:{mk:'msg',ok:1,btn:["Grabar"]}}),
+
+/* ============ eWM · almacén PLG0 (capturas Capturas/eWM, demo 27-11-2026) ============ */
+vl31n:(tab)=>({menus:["Entrega entrante","Tratar","Pasar a","Detalles","Entorno","Funciones siguientes","Sistema","Ayuda"],sistema:"DS4 (1) 130",
+ titulo:"Entrega entrante Crear: Resumen",tk:'ttl',
+ toolbar:{items:[{t:"⎘",ic:1},{t:"⛟",ic:1},{t:"📦",ic:1,k:'btn-Embalaje'},{t:"⇄ Flujo",k:'btn-Flujo'},"Más ⌄"],right:['🔍','Finalizar']},
+ regiones:[
+  {tipo:'head',rows:[
+   [{lb:'Entrg.entr.:',lw:110,k:'nrodoc',w:110,ro:1},{lb:'Fecha documento:',lw:140,k:'fdoc',w:100,ro:1}],
+   [{lb:'Proveedor:',lw:110,k:'prov',w:110,ro:1},{k:'provd',w:520,ro:1,txt:1}]]},
+  {tipo:'tabs',id:'tabs-vl31',on:tab||'Resumen de posiciones',items:["Resumen de posiciones","Transporte","Descarga","Entrada en stock","Resumen de status","Datos movimientos mercancías"]},
+  ...(tab==='Resumen de status'?[{tipo:'alv',id:'stat31',min:6,titulo:'Resumen de status',cols:[{t:'Status',w:320},{t:'Valor',w:220}],rows:'statrows'}]
+  :[{tipo:'head',rows:[
+     [{lb:'Fecha de entrega:',lw:130,req:1,k:'fentrega',w:100},{lb:'Peso total:',lw:110,k:'peso',w:120,ro:1},{k:'pesoum',w:40,ro:1}],
+     [{lb:'Fe.entr.mcía.real:',lw:130,k:'freal',w:100},{lb:'Ctd.bultos:',lw:110,k:'bultos',w:60,ro:1}]]},
+    {tipo:'alv',id:'pos31',min:6,titulo:'Todas las posiciones',cols:[{t:'',w:20},{t:'Pos.',w:60},{t:'Material',w:90},{t:'Ctd.entrega',w:100},{t:'UM',w:36},
+      {t:'Descripción de posición',w:300},{t:'TPos',w:44},{t:'Lote',w:100},{t:'Alm.',w:60}],rows:'rows31'},
+    {tipo:'buttons',items:["🔍","▦","⊕","⊖","Partición lote","Pos.principales","Pos.(todas)","Cr.lotes","PiezFacilit"]}])],
+ status:{mk:'msg',ok:1,btn:["Grabar","Cancelar"]}}),
+vl31pos:(tab)=>({menus:["Entrega entrante","Tratar","Pasar a","Detalles","Entorno","Funciones siguientes","Sistema","Ayuda"],sistema:"DS4 (1) 130",
+ titulo:"Entrega entrante Crear: Detalle posición",tk:'ttlpos',
+ toolbar:{items:[{t:"⎘",ic:1},{t:"⛟",ic:1},"Más ⌄"],right:['Finalizar']},
+ regiones:[
+  {tipo:'head',rows:[
+   [{lb:'Posición:',lw:110,k:'posvl',w:80,ro:1},{type:'btn',lb:'|‹ ‹ › ›|',w:120},{lb:'Tipo posición',lw:110,k:'tpos31',val:'ELN',w:50,ro:1},{type:'txt',lb:'Entrega entrante'}],
+   [{lb:'Material:',lw:110,k:'mat31',w:200,ro:1},{k:'mat31d',w:360,ro:1,txt:1}]]},
+  {tipo:'tabs',id:'tabs-vl31p',on:tab||'Partición de lotes',items:["Gestión","Material","Partición de lotes","Comercio exterior","Transportar y descargar","Entrada en stock","Textos","Datos del predecesor"]},
+  ...(tab==='Material'?[
+    {tipo:'gbox',titulo:'Datos específicos de proveedor',rows:[[{lb:'Nº mat.prov.:',lw:150,k:'matprov31',w:220}],[{lb:'Lote proveedor:',lw:150,k:'loteprov',w:200}]]},
+    {tipo:'gbox',titulo:'Propiedades',rows:[
+     [{lb:'Gpo.transporte:',lw:150,k:'gtrans',val:'0001',w:50,ro:1},{type:'txt',lb:'En palets'}],
+     [{lb:'Grupo de carga:',lw:150,k:'gcarga',val:'0001',w:50,ro:1},{type:'txt',lb:'Grúa'}],
+     [{lb:'Fe.fabricación:',lw:150,k:'ffab',w:110}],
+     [{lb:'FeCadc/FePrfCns:',lw:150,k:'fcad',w:110}],
+     [{lb:'Lote:',lw:150,k:'lote31',w:120,ro:1},{type:'check',lb:'Requ.gest.lotes',on:1}],
+     [{lb:'Cl.valoración:',lw:150,k:'clval31',w:120,ro:1}]]}]
+  :tab==='Entrada en stock'?[{tipo:'gbox',titulo:'Entrada en stock',rows:[[{lb:'Centro:',lw:150,k:'cen31',w:70,ro:1}],[{lb:'Almacén:',lw:150,k:'alm31',w:70,f4:1},{type:'txt',k:'alm31d',lb:''}],[{lb:'Clase de movimiento:',lw:150,k:'cmv31',val:'101',w:50,ro:1}]]}]
+  :[{tipo:'head',rows:[
+     [{lb:'Centro:',lw:110,k:'cen31',w:70,ro:1},{lb:'Ctd.pend.:',lw:110,k:'ctdpend31',w:130,ro:1},{lb:'Conv.:',lw:60,val:'1 KG',w:70,ro:1}],
+     [{lb:'Ctd. acum.:',lw:300,k:'ctdacum31',w:130,ro:1}]]},
+    {tipo:'alv',id:'part',min:6,titulo:'Pos.partición lotes',cols:[{t:'Pos.',w:70},{t:'Lote',w:110},{t:'Cl.valor.',w:100},{t:'Alm.',w:60},{t:'Cantidad entrega',w:130},{t:'UM',w:36},{t:'Lote proveedor',w:140},{t:'Cad./FPC',w:90}],rows:'partrows'},
+    {tipo:'buttons',items:["🔍","▦","⊕","⊖","Determ.lote","Cr.lotes"]}])],
+ status:{mk:'msg',ok:1,btn:["Grabar","Cancelar"]}}),
+huemb:(tab)=>({menus:["Unidad de manipulación","Tratar","Pasar a","Detalles","Entorno","Sistema","Ayuda"],sistema:"DS4 (1) 130",
+ titulo:"Tratar un.manipulación p.entrega",tk:'ttlhu',
+ toolbar:{items:[{t:"▤",ic:1},{t:"Embalaje automático",k:'btn-autoemb'},"Más ⌄"],right:['🔍','Finalizar']},
+ regiones:[
+  {tipo:'tabs',id:'tabs-hu',on:tab||'Embalar material',items:["Embalar material","Embalar UMp","Prop.embalaje","Entrada indiv.","Conten.total"]},
+  {tipo:'alv',id:'hus',min:7,titulo:'Todas un.manipulación exist.(dispon.p.embalar)',cols:[{t:'',w:20},{t:'Un.manipulación',w:130},{t:'C.',w:24},{t:'Material embalaje',w:200},{t:'Peso total',w:110},{t:'Peso de carga',w:110},{t:'Uni…',w:40},{t:'Lote',w:110}],rows:'hurows'},
+  {tipo:'buttons',items:["Por ctd.parc.","por x UMp","si llena","Peso/Vol.","MAE","Gral."]},
+  {tipo:'alv',id:'matemb',min:3,titulo:'Material a embalar',cols:[{t:'Material',w:110},{t:'Ctd.parcial',w:110},{t:'Cantidad total',w:110},{t:'Uni…',w:40},{t:'Centro',w:60},{t:'Lote',w:110}],rows:'matembrows'}],
+ status:{mk:'msg',ok:1,btn:["Grabar","Indicar","Cancelar"]}}),
+ewmsel:()=>({menus:["Lista","Editar","Ir a","Sistema","Ayuda"],sistema:"DS4 (1) 130",titulo:"Monitor de gestión de almacenes",
+ toolbar:{items:["Más ⌄"],right:['Finalizar']},
+ regiones:[{tipo:'gbox',titulo:'Monitor de gestión de almacenes',rows:[
+   [{lb:'Nº almacén:',lw:170,req:1,k:'nalm',w:70}],[{lb:'Monitor:',lw:170,req:1,k:'monitor',w:90}],
+   [{lb:'Actual.de nodo (min):',lw:170,k:'actnodo',w:60}],[{type:'check',lb:'Modo demostración'}]]}],
+ status:{mk:'msg',ok:1,btn:["Ejecutar"]}}),
+ewmmon:()=>{
+ const N=EWM_NODOS[D.mview||'cola']||[]; const V=EWM_VIEW[D.mview||'cola'];
+ return {menus:["Visualizar","Tratar","Sistema","Ayuda"],sistema:"DS4 (1) 130",
+ titulo:"Monitor de gestión almacenes SAP - Alm.PLG0 (huso horario CHILE)",
+ toolbar:{items:[{t:"⎘",ic:1},{t:"⚙",ic:1},{t:"⇊",ic:1},{t:"⇈",ic:1},"Mostrar nodos ocultos","Más ⌄"],right:['Finalizar']},
+ regiones:[{tipo:'split',nodos:N,titulo:V.tit,botones:V.bot,cols:V.cols,rows:V.rows,id:V.id,amin:V.min||5,menu:D.mmenu||[]}],
+ status:{mk:'msg',ok:1,btn:[]}};},
+ewmprd:(tab)=>({menus:[D.prdout?"Orden de entrega de salida":"Entrega entrante","Tratar","Pasar a","Ent.","Opciones","Sistema","Ayuda"],sistema:"DS4 (2) 130",
+ titulo:D.prdout?"Actualizac.orden entrega salida - Núm.almacén PLG0 (huso hor.CHILE)":"Actualización entrega entr.- Núm.almacén PLG0 (huso horario CHILE)",
+ toolbar:{items:["Más ⌄"],right:['Finalizar']},
+ regiones:[
+  {tipo:'head',rows:[[{lb:'Búsqueda:',lw:90,req:1,type:'select',k:'prdbusq',w:280,ph:D.prdout?'DOCNO_ODO Orden de entrega de salida':'DOCNO_ID Entrega entrante'},{k:'prddoc',w:180},{type:'btn',lb:'Abrir búsqueda ampl.',w:200}]]},
+  {tipo:'buttons',items:D.prdout?["✎","↻","PlTrans","Proced.expedición","Ruta","Cargar","Sal.mercancías"]:["✎","↻","PlTrans","En depós.","Proced.expedición","Rechazar","Descargar","Entrada mcía."]},
+  {tipo:'alv',id:'prd',min:3,cols:D.prdout?[{t:'',w:20},{t:'Docume…',w:100},{t:'Denomin.tipo documento',w:220},{t:'Nº almac…',w:70},{t:'OficExp.',w:70},{t:'Stat.pick.',w:110},{t:'Stat.emb.',w:110},{t:'Cargar',w:100},{t:'Sal.mcía.',w:110}]
+    :[{t:'',w:20},{t:'Documento',w:110},{t:'Denom.tp.doc.',w:150},{t:'Nº almac…',w:70},{t:'Entr.mcía.',w:110},{t:'Descarga',w:110},{t:'StatTráns',w:110},{t:'Activ.alm.',w:110}],rows:'prdrows'},
+  {tipo:'tabs',id:'tabs-prd',on:tab||'Estado',items:["Posiciones","Estado","Fechas/Horas","Ubicaciones","Socio","Doc.referencia","Cantidades adic.","Textos","UMp","Unidad transporte","Validación"]},
+  {tipo:'alv',id:'prdstat',min:6,cols:[{t:'Cl.stat.',w:60},{t:'Clase de status',w:220},{t:'Val.stat.',w:60},{t:'Valor status',w:150},{t:'Fecha',w:90},{t:'Modif.por',w:90}],rows:'prdstatrows'}],
+ status:{mk:'msg',ok:1,btn:["Grabar","Cancelar"]}}),
+ewmwt:(tab)=>({menus:["Tarea de almacén","Tratar","Pasar a","Ent.","Opciones","Sistema","Ayuda"],sistema:"DS4 (2) 130",
+ titulo:"Crear tarea de almacén: almacén PLG0 (huso horario CHILE) - "+(D.wtproc||'Entrada en'),
+ toolbar:{items:["Más ⌄"],right:['Finalizar']},
+ regiones:[
+  {tipo:'buttons',items:["Crear + grabar","Crear","Borrar"]},
+  {tipo:'alv',id:'wtreq',min:3,cols:[{t:'',w:20},{t:'Esta…',w:40},{t:'Sol.alm.',w:100},{t:'Posici…',w:60},{t:'ClProcA.',w:70},{t:'Ctd.T.',w:80},{t:'Unid.',w:40},{t:'Producto',w:80},{t:'Descripción de producto',w:260},{t:'Lote',w:110},{t:'TS',w:30}],rows:'wtreqrows'},
+  {tipo:'tabs',id:'tabs-wt',on:tab||'Valores de propuesta',items:["Tarea de almacén","Valores de propuesta","StockQuePuedAñadirse","Otro stock","Paletización"]},
+  ...(tab==='Tarea de almacén'?[{tipo:'alv',id:'wtnew',min:6,cols:[{t:'Tarea almac.',w:110},{t:'ClProcA.',w:70},{t:'Producto',w:80},{t:'Lote',w:110},{t:'UMp origen',w:120},{t:'Ubic.destino',w:120},{t:'Ctd.',w:80}],rows:'wtnewrows'}]
+  :[{tipo:'gbox',titulo:'Datos propuestos',rows:[
+     [{type:'check',lb:'Confirmar TA',k:'confta'}],
+     [{lb:'Ubic.proced.:',lw:150,k:'ubproc',w:220,ro:1}],
+     [{lb:'Gr.tp.alm.destino:',lw:150,k:'grtpdest',w:60}],
+     [{lb:'Ubic.destino:',lw:150,k:'ubdest',w:260,f4:1}],
+     [{lb:'Lote:',lw:150,k:'lotewt',w:130,ro:1}]]}])],
+ status:{mk:'msg',ok:1,btn:["Grabar","Cancelar"]}}),
+ewmconf:(tab)=>({menus:["Tarea de almacén","Tratar","Pasar a","Sistema","Ayuda"],sistema:"DS4 (2) 130",
+ titulo:"Confirmar tarea de almacén en almacén PLG0 (huso horario CHILE)",
+ toolbar:{items:["Más ⌄"],right:['Finalizar']},
+ regiones:[
+  {tipo:'head',rows:[[{lb:'Búsqueda:',lw:90,req:1,type:'select',k:'whobusq',w:230,ph:'WHO Orden de almacén'},{k:'whobusval',w:160},{type:'btn',lb:'Abrir búsqueda ampl.',w:200}]]},
+  {tipo:'buttons',items:["✎","Confirmar + grabar","Confirmar","Confirmar de forma visible","Cancelar","Inicio tarea de almacén"]},
+  ...(D.whodet?[{tipo:'gbox',titulo:'Orden de almacén',rows:[
+     [{lb:'Orden almacén:',lw:140,k:'whonro',w:120,ro:1},{lb:'Autor:',lw:110,k:'whoautor',w:120,ro:1}],
+     [{lb:'Stat.orden alm.:',lw:140,k:'whostat',w:200,ro:1}],
+     [{lb:'Recursos:',lw:140,k:'whorec',w:200},{lb:'Ejecutor:',lw:110,k:'ejecutor',w:140,f4:1}],
+     [{lb:'Cola:',lw:140,k:'cola',w:120,f4:1}]]}]
+   :[{tipo:'alv',id:'who',min:3,cols:[{t:'',w:20},{t:'Orden alm.',w:100},{t:'StatOrdAlm',w:100},{t:'Ejec.',w:80},{t:'Cola',w:80},{t:'Creación',w:90},{t:'Autor',w:80}],rows:'whorows'}]),
+  {tipo:'tabs',id:'tabs-who',on:tab||'WT de producto',items:["WT de producto","WTUMp","UMp picking"]},
+  {tipo:'alv',id:'wtp',min:6,cols:[{t:'',w:20},{t:'Tarea almac.',w:100},{t:'Status',w:80},{t:'ClProcA.',w:70},{t:'Producto',w:80},{t:'Lote',w:110},{t:'UMp origen',w:110},{t:'Tipo',w:50},{t:'Ubic.destino',w:120},{t:'CtdPrev.',w:80},{t:'UMA',w:40}],rows:'wtrows'}],
+ status:{mk:'msg',ok:1,btn:["Grabar","Cancelar"]}}),
+rf:()=>({menus:["Sistema","Ayuda"],sistema:"DS4 (3) 130",titulo:"SAP",
+ toolbar:{items:["Más ⌄"],right:['Buscar','Cont.búsqueda','Impr.','Finalizar']},
+ regiones:(D.rfview==='menu'?[
+   {tipo:'buttons',items:["01 Picking","02 Embalar","03 Cargar","04 Punto de picking","05 Consumo","06 Equipo de distribución"]},
+   {tipo:'form',rows:[[{lb:'Menú:',lw:80,k:'rfmenu',w:80}]]},{tipo:'buttons',items:["F1 SalS"]}]
+  :D.rfview==='orden'?[
+   {tipo:'form',rows:[[{lb:'OrdAl:',lw:80,k:'rford',w:180}]]},{tipo:'buttons',items:["F1 Det.","F7 Atrás","F2 Selec"]}]
+  :D.rfview==='dest'?[
+   {tipo:'form',rows:[[{lb:'UMpR:',lw:80,k:'rfumpr',w:60,ro:1}],[{lb:'UbDest:',lw:80,k:'rfubdest',w:220}],[{lb:'UMpDes:',lw:80,k:'rfumpdes',w:200,ro:1}]]},
+   {tipo:'buttons',items:["F1 Det.","F2 Consu","F3 DetUM","F4 LstWT","F7 Atrás"]}]
+  :[{tipo:'form',rows:[[{lb:'UbPr:',lw:80,k:'rfubpr',w:200}],[{lb:'UMpOr:',lw:80,k:'rfumpor',w:200}],[{lb:'Prod.:',lw:80,k:'rfprod',w:200}],
+     [{lb:'Desc.:',lw:80,k:'rfproddesc',w:220,ro:1,txt:1},{lb:'Lote:',lw:50,k:'rflote',w:130}],
+     [{lb:'Ctd.:',lw:80,k:'rfctdp',w:100,ro:1},{lb:'CtdR:',lw:50,k:'rfctdr',w:120},{type:'txt',lb:'KG'}],
+     [{lb:'UMpDes:',lw:80,k:'rfumpdes',w:200}]]},
+   {tipo:'buttons',items:["F1 Det.","F2 Consu","F3 RetUM","F4 LstWT"]}]),
+ status:{mk:'msg',ok:1,btn:["Intro"]}}),
 
 /* --- Familia C · operaciones CME (F-47/F-48/F-29/F-36…): cabecera + posición (SAPMF05A estándar) --- */
 cmecab:()=>({menus:M_DOC,sistema:"DS4 (4) 120",titulo:"Datos cabecera",tk:'ttl',
@@ -861,18 +1023,25 @@ glpos:()=>({menus:M_DOC,sistema:"DS4 (4) 120",titulo:"Añadir posición de cuent
 /* --- VL01N/VL02N · entrega de salida: resumen (estándar SAP GUI) --- */
 vlres:(tab)=>({menus:["Entrega de salida","Tratar","Pasar a","Detalles","Entorno","Sistema","Ayuda"],sistema:"DS4 (1) 120",
  titulo:"Modificar Entrega de salida: Resumen",tk:'ttl',
- toolbar:{items:[{t:"⚖",ic:1},{t:"▤",ic:1},{t:"▣",ic:1},{t:"Contabilizar SM",k:'btn-SM'},"Más ⌄"],right:['Finalizar']},
+ toolbar:{items:[{t:"⚖",ic:1},{t:"▤",ic:1},{t:"▣",ic:1},{t:"Contabilizar SM",k:'btn-SM'},{t:"Flujo de documentos",k:'btn-Flujo'},"Más ⌄"],right:['Finalizar']},
  regiones:[
   {tipo:'head',rows:[
    [{lb:'Entrega salida:',lw:120,k:'nrodoc',w:110,ro:1},{lb:'Fecha documento:',lw:120,k:'fdoc',w:100,ro:1}],
    [{lb:'Destinat.mcía.:',lw:120,k:'destinatario',w:110,ro:1},{k:'destinatariod',w:420,ro:1,txt:1}]]},
-  {tipo:'tabs',id:'tabs-vl',on:tab||'Picking',items:["Resumen posiciones","Picking","Carga","Transporte","Status","Mercancía"]},
-  {tipo:'head',rows:[
+  {tipo:'tabs',id:'tabs-vl',on:tab||'Picking',items:(D.vltabs||["Resumen posiciones","Picking","Carga","Transporte","Status","Mercancía"])},
+  ...(tab==='Datos Transporte Chile'?[
+   {tipo:'gbox',titulo:'Transportista',rows:[[{lb:'Nombre Transportista:',lw:180,k:'transpnom',w:400,txt:1}],[{lb:'RUT Transportista:',lw:180,k:'transprut',w:150}]]},
+   {tipo:'gbox',titulo:'Conductor',rows:[[{lb:'Nombre conductor:',lw:180,k:'condnom',w:400,txt:1}],[{lb:'RUT conductor:',lw:180,k:'condrut',w:150}]]},
+   {tipo:'gbox',titulo:'Vehículo',rows:[[{lb:'Patente vehículo:',lw:180,k:'patente',w:110}],[{lb:'Patente remolque:',lw:180,k:'patrem',w:110}]]},
+   {tipo:'gbox',titulo:'Fechas Transporte',rows:[[{lb:'Fecha de Salida:',lw:180,k:'fsalida',w:110}]]}]
+  :tab==='Resumen de status'?[
+   {tipo:'alv',id:'statvl',min:6,titulo:'Resumen de status',cols:[{t:'Status',w:300},{t:'Valor',w:200}],rows:'statrows'}]
+  :[{tipo:'head',rows:[
    [{lb:'Fe.plan.picking:',lw:130,k:'fpick',w:100},{lb:'Status picking:',lw:120,k:'stpick',w:60,ro:1}],
    [{lb:'Fe.SM real:',lw:130,k:'fsm',w:100},{lb:'Puesto exped.:',lw:120,k:'puesto',w:60,ro:1}]]},
   {tipo:'alv',id:'posvl',min:5,cols:[{t:'',w:20},{t:'Pos.',w:44},{t:'Material',w:90},{t:'Ctd.entrega',w:100},{t:'UM',w:34},
     {t:'Denominación',w:230},{t:'TPos',w:44},{t:'Ce.',w:50},{t:'Alm.',w:64},{t:'Lote',w:100},{t:'Ctd.picking',w:100}],rows:'vlrows'},
-  {tipo:'buttons',items:["🔍","▥","▦","Lotes","Selección de lote"]}],
+  {tipo:'buttons',items:["🔍","▥","▦","Lotes","Selección de lote"]}])],
  status:{mk:'msg',ok:1,btn:["Grabar"]}}),
 /* --- VF01 · factura: resumen (estándar SAP GUI) --- */
 vfres:()=>({menus:["Factura","Tratar","Pasar a","Detalles","Entorno","Sistema","Ayuda"],sistema:"DS4 (1) 120",
@@ -1181,6 +1350,14 @@ function render(s){
                       <span class="fd">${n.ic||''}</span>${n.t}</div>`).join('')}
                     ${Array.from({length:Math.max(0,22-(r.nodos||[]).length)},()=>'<div class="tn"></div>').join('')}
                     <div class="grip">⋮</div></div><div class="rp"></div></div>`;
+  case 'split':  return `<div class="split"><div class="lp">${(r.nodos||[]).map(n=>`<div class="tn${n.sel?' sel':''}" data-t="nd-${n.t}" style="padding-left:${10+(n.lv||0)*18}px">
+                    <span class="ar">${n.ar||''}</span><span class="fd">${n.ic||'🗀'}</span>${n.t}</div>`).join('')}
+                    ${Array.from({length:Math.max(0,(r.min||24)-(r.nodos||[]).length)},()=>'<div class="tn"></div>').join('')}</div>
+                    <div class="rpn"><div class="ptit">${r.titulo||''}</div>
+                    <div class="ptb">${(r.botones||[]).map(b=>typeof b==='string'?`<span class="gb">${b}</span>`:`<span class="gb" ${b.k?`data-t="${b.k}"`:''}>${b.t}</span>`).join('')}</div>
+                    ${r.cols?C.alv(r.cols,r.rows||[],r.id,r.amin||6):''}
+                    ${(r.menu&&r.menu.length)?`<div class="pmenu">${r.menu.map(m=>`<div data-t="mi-${m}">${m}</div>`).join('')}</div>`:''}
+                    <div class="pdet"></div></div></div>`;
   case 'cmdbar': return `<div class="cmdbar" data-t="${r.id||'cmdbar'}"><span class="wide"></span>
                     ${(r.btn||[]).map(b=>`<span class="pb" data-t="btn-${b}">${b}</span>`).join('')}</div>`;
   case 'sub':    return `<div class="sect" style="padding:6px 12px;display:flex;gap:9px;align-items:center">
@@ -1197,9 +1374,9 @@ function render(s){
    ofi: oficina de ventas · mon: moneda local · alm: almacenes [principal, secundario, otro]   */
 const SOCS={
  CL11:{gv:'CL1',n:'DISTRIBUIDORA PORTLAND S.A.',c:'DISTRIBUIDORA PORTLAND',r:'Distribuidora Portland',m:'Portland Chile',cen:'CLD1',ofi:'CLO1',mon:'CLP',p:'Chile',
-       alm:['EC01 PLANTA LA GRANJA','EC02 PLANTA SAN ANTONIO','BE01 WAREHOUSING (STGO.)'],ewm:1},
+       alm:['EWM1 PLANTA LA GRANJA','EWM2 PLANTA SAN ANTONIO','BE01 WAREHOUSING (STGO.)'],ewm:1},
  CL12:{gv:'CL2',n:'EPOXA S.A.',c:'EPOXA',r:'EPOXA',m:'Epoxa Chile',cen:'CLD2',ofi:'CLO2',mon:'CLP',p:'Chile',
-       alm:['EC01 PLANTA LA GRANJA','EC02 PLANTA SAN ANTONIO','BE01 WAREHOUSING (STGO.)'],ewm:1},
+       alm:['EWM1 PLANTA LA GRANJA','EWM2 PLANTA SAN ANTONIO','BE01 WAREHOUSING (STGO.)'],ewm:1},
  CL13:{gv:'CL3',n:'PORTLAND TERMINALES MARITIMOS SPA',c:'PORTLAND TERMINALES MARITIMOS',r:'PTM',m:'PTM Chile',cen:'CLD3',ofi:'CLO3',mon:'CLP',p:'Chile',alm:null},
  CL14:{gv:'CL4',n:'PEREZ & JACARD S.A',c:'PEREZ & JACARD',r:'Perez & Jacard',m:'Perez&Jacard Chile',cen:'CLD4',ofi:'CLO4',mon:'CLP',p:'Chile',alm:null},
  CL15:{gv:'CL5',n:'DP NOVICIADO S.A',c:'DP NOVICIADO',r:'DP Noviciado',m:'DP Noviciado Chile',cen:'CLD5',ofi:'CLO5',mon:'CLP',p:'Chile',alm:null},
@@ -1240,7 +1417,7 @@ function remapDeep(o,f){
 
 /* transacción que se muestra en el campo de comandos según la pantalla */
 const SCRTX={mm01ini:'MM01',mm01vistas:'MM01',mm01:'MM01',migo:'MIGO',miro:'MIRO',me21n:'ME21N',me21npos:'ME21N',bp:'BP',bpseg:'BP',edoc:'EDOC_COCKPIT',f110:'F110',f110prop:'F110',md04:'MD04',vl06o:'VL06O',
- mi01:'MI01',mmbe:'MMBE',mm01niv:'MM01',vlres:'VL02N',vfres:'VF01'};
+ mi01:'MI01',mmbe:'MMBE',mm01niv:'MM01',vl31n:'VL31N',vl31pos:'VL31N',huemb:'VL31N',ewmsel:'/SCWM/MON',ewmmon:'/SCWM/MON',ewmprd:'/SCWM/PRDI',ewmwt:'/SCWM/MON',ewmconf:'/SCWM/TO_CONF',rf:'/SCWM/RFUI',vlres:'VL02N',vfres:'VF01'};
 /* ===== motor de guía ===== */
 let PASOS=[],nav=[],cur=-1,last='';
 function boot(G){
@@ -1258,7 +1435,7 @@ function boot(G){
  document.title=G.tx+' · '+G.titulo+' — Simulador SAP Portland';
  document.getElementById('h1').textContent=G.titulo;
  const SS=SOCS[S||F];
- document.getElementById('sub').innerHTML=G.tx+' · '+G.modulo+'<br>'+(G.sub||'')+'<br><b>'+(S||F)+' · '+SS.n+'</b>'+(SS.ewm?'<br>⚠️ Bodegas propias en SAP EWM: algunos pasos de almacén cambian.':'')+(!SS.alm?'<br>⚠️ Sin almacenes definidos en el maestro de parámetros.':'');
+ document.getElementById('sub').innerHTML=G.tx+' · '+G.modulo+'<br>'+(G.sub||'')+'<br><b>'+(S||F)+' · '+SS.n+'</b>'+(SS.ewm?'<br>⚠️ Bodegas propias en SAP EWM: algunos pasos de almacén cambian.':'')+(!SS.alm?'<br>⚠️ Sin almacenes definidos en el maestro de parámetros.':'')+((G.modulo==='WMS'&&S&&S!=='CL11'&&S!=='CL12')?'<br>⚠️ Procesos WMS sólo para CL11 y CL12 (EWM1 La Granja · EWM2 San Antonio).':'');
  PASOS=G.pasos; const box=document.getElementById('list'); let k=0;
  PASOS.forEach(s=>{
   if(s.g){box.appendChild(E(`<div class="gr">${s.g}</div>`));return;}
@@ -1267,7 +1444,7 @@ function boot(G){
   d.innerHTML=`<div class="n">${i+1}</div><div>${s.h}</div>`;
   d.onclick=()=>go(i); box.appendChild(d); nav.push(s);
  });
- go(0);
+ go(window.PASO0||0);
 }
 function go(i){
  i=Math.max(0,Math.min(nav.length-1,i)); cur=i;

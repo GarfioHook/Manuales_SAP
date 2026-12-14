@@ -9376,7 +9376,7 @@
   "tx": "MM01",
   "titulo": "Gestión y creación de materiales",
   "sub": "Vistas logísticas y comerciales · casos A y B",
-  "modulo": "MM",
+  "modulo": "Cross",
   "pasos": [
    {
     "g": "1 · Verificación previa"
@@ -21730,5 +21730,3610 @@
    }
   ],
   "man": "MAN-FI-03"
+ },
+ {
+  "slug": "ewm-recepcion",
+  "tx": "ME21N · VL31N · /SCWM/MON",
+  "titulo": "WMS · Recepción",
+  "sub": "Etapa 1/4 · pedido → entrega entrante con lotes y HU → entrada eWM → andén",
+  "modulo": "WMS",
+  "soc": "CL12",
+  "man": "MAN-WM-01",
+  "pdf": "Manuales_v2/MAN-WM-01_WMS_Recepcion.pdf",
+  "pasos": [
+   {
+    "g": "1 · Pedido de compra (ME21N) · preparar el flujo eWM"
+   },
+   {
+    "screen": "easy",
+    "target": "tcode",
+    "h": "Ejecutar <b>ME21N</b>.",
+    "d": "Proceso para los almacenes eWM de La Granja (número de almacén <b>PLG0</b>, sociedades CL11/CL12). El pedido usa las mismas reglas de MAN-MM-01.",
+    "set": {
+     "tcode": "ME21N"
+    }
+   },
+   {
+    "screen": "me21n",
+    "tab": "Interlocutores",
+    "target": "clase",
+    "h": "Clase de pedido <b>ZIMP P.Distribución Local</b>.",
+    "d": "Importación para stock.",
+    "set": {
+     "ttl": "Crear pedido de compras",
+     "clase": "ZIMP P.Distribución Local",
+     "prov": "",
+     "fecha": "15.10.2026",
+     "filas": []
+    }
+   },
+   {
+    "screen": "me21n",
+    "tab": "Interlocutores",
+    "target": "prov",
+    "h": "<b>Proveedor</b>.",
+    "d": "",
+    "set": {
+     "prov": "10935 OXYDE CHEMICALS, INC."
+    }
+   },
+   {
+    "screen": "me21n",
+    "tab": "Interlocutores",
+    "target": "intped",
+    "h": "Pestaña <b>Interlocutores</b>: revisar <b>VE</b> Encargado comercial y <b>ZX</b> Encargado Comex.",
+    "d": "Vienen del BP del proveedor (rol FLVN01).",
+    "set": {
+     "introws": [
+      [
+       "DP",
+       {
+        "v": "Dirección de pedido",
+        "t": 1
+       },
+       "10935",
+       {
+        "v": "OXYDE CHEMICALS, INC.",
+        "t": 1
+       }
+      ],
+      [
+       "PR",
+       {
+        "v": "Proveedor",
+        "t": 1
+       },
+       "10935",
+       {
+        "v": "OXYDE CHEMICALS, INC.",
+        "t": 1
+       }
+      ],
+      [
+       "EF",
+       {
+        "v": "Emisor de factura",
+        "t": 1
+       },
+       "10935",
+       {
+        "v": "OXYDE CHEMICALS, INC.",
+        "t": 1
+       }
+      ],
+      [
+       "VE",
+       {
+        "v": "Encargado comercial",
+        "t": 1
+       },
+       "19",
+       {
+        "v": "EJECUTIVO DE COMPRAS",
+        "t": 1
+       }
+      ],
+      [
+       "ZX",
+       {
+        "v": "Encargado Comex",
+        "t": 1
+       },
+       "27",
+       {
+        "v": "ENCARGADO COMEX",
+        "t": 1
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "screen": "me21n",
+    "tab": "Interlocutores",
+    "target": "col-pos-Material",
+    "h": "Posición · <b>Material</b>.",
+    "d": "",
+    "set": {
+     "filas": [
+      [
+       "",
+       "",
+       "10",
+       "",
+       "",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "",
+        "r": 1
+       },
+       "",
+       "",
+       {
+        "v": "",
+        "r": 1
+       },
+       "USD",
+       "",
+       "",
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "screen": "me21n",
+    "tab": "Interlocutores",
+    "target": "col-pos-Ctd.pedido",
+    "h": "<b>Ctd. pedido</b>: 12.000 KG.",
+    "d": "",
+    "set": {
+     "filas": [
+      [
+       "",
+       "",
+       "10",
+       "",
+       "",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "12.000",
+        "r": 1
+       },
+       "KG",
+       "",
+       {
+        "v": "",
+        "r": 1
+       },
+       "USD",
+       "",
+       "",
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "screen": "me21n",
+    "tab": "Interlocutores",
+    "target": "col-pos-Fe.entrega",
+    "h": "<b>Fe. entrega</b>.",
+    "d": "",
+    "set": {
+     "filas": [
+      [
+       "",
+       "",
+       "10",
+       "",
+       "",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "12.000",
+        "r": 1
+       },
+       "KG",
+       "20.11.2026",
+       {
+        "v": "",
+        "r": 1
+       },
+       "USD",
+       "",
+       "",
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "screen": "me21n",
+    "tab": "Interlocutores",
+    "target": "col-pos-Prc.neto",
+    "h": "<b>Prc. neto</b>.",
+    "d": "",
+    "set": {
+     "filas": [
+      [
+       "",
+       "",
+       "10",
+       "",
+       "",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "12.000",
+        "r": 1
+       },
+       "KG",
+       "20.11.2026",
+       {
+        "v": "2,15",
+        "r": 1
+       },
+       "USD",
+       "",
+       "",
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "screen": "me21n",
+    "tab": "Interlocutores",
+    "target": "col-pos-Centro",
+    "h": "<b>Centro</b>: CLD2 (Epoxa Chile).",
+    "d": "",
+    "set": {
+     "filas": [
+      [
+       "",
+       "",
+       "10",
+       "",
+       "",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "12.000",
+        "r": 1
+       },
+       "KG",
+       "20.11.2026",
+       {
+        "v": "2,15",
+        "r": 1
+       },
+       "USD",
+       {
+        "v": "COATING",
+        "t": 1
+       },
+       "CLD2",
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "screen": "me21npos",
+    "tab": "Entrega",
+    "target": "clval",
+    "h": "Detalle de posición → <b>Entrega</b>: <b>Cl. valoración DIST LO GE</b>.",
+    "d": "Distribución local general.",
+    "set": {
+     "selpos": "1 [ 10 ] 700192 , FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+     "tipostock": "Libre utilización",
+     "clval": "DIST LO GE"
+    },
+    "crit": 1
+   },
+   {
+    "screen": "me21npos",
+    "tab": "Confirmaciones",
+    "target": "ctrlconf",
+    "h": "Pestaña <b>Confirmaciones</b>: <b>Ctrl. confirmación 0004</b>.",
+    "d": "⚠️ Sin esta clave el pedido no genera la entrega entrante que pasa por eWM.",
+    "set": {
+     "ctrlconf": "0004",
+     "ctrlconfd": "Entrega entrante (eWM)"
+    },
+    "crit": 1
+   },
+   {
+    "screen": "me21npos",
+    "tab": "Condiciones",
+    "target": "tab-Condiciones",
+    "h": "Pestaña <b>Condiciones</b>: agregar los costos de importación (ej. ZAGA aduana, ZTHC puerto) con su proveedor.",
+    "d": "Ver MAN-MM-01.",
+    "set": {
+     "cant": "12.000 KG",
+     "neto": "25.800,00 USD"
+    }
+   },
+   {
+    "screen": "me21n",
+    "tab": "Interlocutores",
+    "target": "btn-Verificar",
+    "h": "<b>Verificar</b>.",
+    "d": "",
+    "set": {
+     "msg": "No se han encontrado errores"
+    }
+   },
+   {
+    "screen": "me21n",
+    "tab": "Interlocutores",
+    "target": "btn-Grabar",
+    "h": "<b>Grabar</b>: número de pedido 45…",
+    "d": "",
+    "set": {
+     "msg": "P.Distribución Local 4500000443 creado",
+     "nrodoc": "4500000443"
+    }
+   },
+   {
+    "g": "2 · Liberación (ME29N) y factura (MIRO)"
+   },
+   {
+    "screen": "easy",
+    "target": "tcode",
+    "h": "Liberar el pedido con <b>ME29N</b>.",
+    "d": "Ver guía MAN-MM-03.",
+    "set": {
+     "tcode": "ME29N",
+     "msg": ""
+    }
+   },
+   {
+    "screen": "easy",
+    "target": "tcode",
+    "h": "Ejecutar <b>MIRO</b> cuando llega la factura del proveedor.",
+    "d": "",
+    "set": {
+     "tcode": "MIRO"
+    }
+   },
+   {
+    "screen": "miro",
+    "target": "ffact",
+    "h": "<b>Fecha factura</b>.",
+    "d": "",
+    "set": {
+     "ttl": "Añadir factura recibida: Sociedad CL12",
+     "actividad": "1 Factura",
+     "ffact": "16.11.2026",
+     "filas": []
+    }
+   },
+   {
+    "screen": "miro",
+    "target": "referencia",
+    "h": "<b>Referencia</b>: número de la factura.",
+    "d": "",
+    "set": {
+     "referencia": "INV-OX-88213"
+    }
+   },
+   {
+    "screen": "miro",
+    "target": "importe",
+    "h": "<b>Importe</b> total.",
+    "d": "",
+    "set": {
+     "importe": "25.800,00",
+     "moneda": "USD"
+    }
+   },
+   {
+    "screen": "miro",
+    "target": "oc",
+    "h": "Referenciar el <b>pedido</b> y Enter.",
+    "d": "",
+    "set": {
+     "tiporef": "1 Pedido/Plan entregas",
+     "oc": "4500000443",
+     "filas": [
+      [
+       "",
+       "10",
+       {
+        "v": "25.800,00",
+        "r": 1
+       },
+       {
+        "v": "12.000",
+        "r": 1
+       },
+       "KG",
+       "",
+       "4500000443",
+       "10",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       "C0",
+       "",
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "screen": "miro",
+    "target": "indimp",
+    "h": "Indicador de impuesto <b>exento</b> (importación).",
+    "d": "",
+    "set": {
+     "calcimp": "1",
+     "indimp": "C0 Exento importación",
+     "saldo": "0,00"
+    }
+   },
+   {
+    "screen": "miro",
+    "target": "btn-Simular",
+    "h": "<b>Simular</b>.",
+    "d": "",
+    "set": {
+     "msg": "Simulación correcta"
+    }
+   },
+   {
+    "screen": "miro",
+    "target": "btn-Contabilizar",
+    "h": "<b>Contabilizar</b>.",
+    "d": "",
+    "set": {
+     "msg": "Documento 5105600711 contabilizado"
+    }
+   },
+   {
+    "g": "3 · Entrega entrante con lotes y embalaje (VL31N)"
+   },
+   {
+    "screen": "easy",
+    "target": "tcode",
+    "h": "Ejecutar <b>VL31N</b> (encargado de recepción La Granja).",
+    "d": "Se registra la llegada física con los cuatro datos mínimos: almacén, lotes, datos del lote y embalaje.",
+    "set": {
+     "tcode": "VL31N",
+     "msg": ""
+    }
+   },
+   {
+    "screen": "selini",
+    "target": "pedido",
+    "h": "<b>Pedido</b>: 4500000443.",
+    "d": "",
+    "set": {
+     "ttl": "Crear entrega entrante",
+     "btns": [
+      "Continuar"
+     ],
+     "top": [
+      {
+       "lb": "Proveedor:",
+       "lw": 170,
+       "k": "prov",
+       "w": 100
+      }
+     ],
+     "gtit": "Datos de entrega",
+     "gcampos": [
+      {
+       "lb": "Fecha de entrega:",
+       "lw": 170,
+       "k": "fentrega",
+       "w": 100
+      },
+      {
+       "lb": "Pedido:",
+       "lw": 170,
+       "k": "pedido",
+       "w": 120
+      }
+     ],
+     "prov": "10935",
+     "pedido": "4500000443"
+    }
+   },
+   {
+    "screen": "selini",
+    "target": "fentrega",
+    "h": "<b>Fecha de entrega</b> y Enter.",
+    "d": "",
+    "set": {
+     "fentrega": "20.11.2026"
+    }
+   },
+   {
+    "screen": "vl31n",
+    "target": "col-pos31-Ctd.entrega",
+    "h": "Revisar la posición: material y <b>Ctd. entrega</b> 12.000 KG.",
+    "d": "",
+    "set": {
+     "ttl": "Entrega entrante Crear: Resumen",
+     "nrodoc": "$ 1",
+     "fdoc": "27.11.2026",
+     "prov": "10935",
+     "provd": "OXYDE CHEMICALS, INC., 2445 TECHNOLOGY FOREST BLVD, MONTGOMERY COUNTY TX",
+     "fentrega": "20.11.2026",
+     "peso": "12.000",
+     "pesoum": "KG",
+     "rows31": [
+      [
+       "",
+       "10",
+       "700192",
+       {
+        "v": "12.000",
+        "r": 1
+       },
+       "KG",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       "ELN",
+       "",
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "screen": "vl31pos",
+    "tab": "Entrada en stock",
+    "target": "alm31",
+    "h": "Detalle de posición → pestaña <b>Entrada en stock</b>: <b>Almacén EWM1</b>.",
+    "d": "⚠️ EWM1 = Planta La Granja (almacén eWM PLG0); EWM2 = Planta San Antonio. Sólo operan para CL11 y CL12. Sin almacén eWM la entrega no se distribuye a eWM.",
+    "set": {
+     "ttlpos": "Entrega entrante Crear: Detalle posición",
+     "posvl": "10",
+     "mat31": "700192",
+     "mat31d": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+     "cen31": "CLD2",
+     "alm31": "EWM1",
+     "alm31d": "Alm. La Granja"
+    },
+    "crit": 1
+   },
+   {
+    "screen": "vl31pos",
+    "tab": "Partición de lotes",
+    "target": "tab-Partición de lotes",
+    "h": "Pestaña <b>Partición de lotes</b>.",
+    "d": "",
+    "set": {
+     "ctdpend31": "12.000 KG",
+     "ctdacum31": "0",
+     "partrows": []
+    }
+   },
+   {
+    "screen": "vl31pos",
+    "tab": "Partición de lotes",
+    "target": "col-part-Cantidad entrega",
+    "h": "Línea 1 · <b>Cantidad entrega</b>: 7.000.",
+    "d": "Se divide la cantidad según los lotes reales que llegaron.",
+    "set": {
+     "partrows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       {
+        "v": "7.000",
+        "r": 1
+       },
+       "KG",
+       "",
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "screen": "vl31pos",
+    "tab": "Partición de lotes",
+    "target": "col-part-Cantidad entrega",
+    "h": "Línea 2 · <b>Cantidad entrega</b>: 5.000.",
+    "d": "",
+    "set": {
+     "partrows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       {
+        "v": "7.000",
+        "r": 1
+       },
+       "KG",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       {
+        "v": "5.000",
+        "r": 1
+       },
+       "KG",
+       "",
+       ""
+      ]
+     ],
+     "ctdacum31": "12.000"
+    }
+   },
+   {
+    "screen": "vl31pos",
+    "tab": "Partición de lotes",
+    "target": "btn-Cr.lotes",
+    "h": "Botón <b>Cr. lotes</b>: SAP asigna el número de lote a cada partición.",
+    "d": "",
+    "set": {
+     "partrows": [
+      [
+       "900001",
+       "0000000491",
+       "DIST LO GE",
+       "EWM1",
+       {
+        "v": "7.000",
+        "r": 1
+       },
+       "KG",
+       "",
+       ""
+      ],
+      [
+       "900002",
+       "0000000492",
+       "DIST LO GE",
+       "EWM1",
+       {
+        "v": "5.000",
+        "r": 1
+       },
+       "KG",
+       "",
+       ""
+      ]
+     ],
+     "msg": "Lotes creados"
+    },
+    "crit": 1
+   },
+   {
+    "screen": "vl31pos",
+    "tab": "Material",
+    "target": "loteprov",
+    "h": "Posición 900001 → pestaña <b>Material</b>: <b>Lote proveedor</b>.",
+    "d": "Repetir los tres datos para cada partición.",
+    "set": {
+     "posvl": "900001",
+     "lote31": "0000000491",
+     "clval31": "DIST LO GE",
+     "loteprov": "FV01-20280531",
+     "msg": ""
+    }
+   },
+   {
+    "screen": "vl31pos",
+    "tab": "Material",
+    "target": "ffab",
+    "h": "<b>Fe. fabricación</b>.",
+    "d": "",
+    "set": {
+     "ffab": "01.05.2026"
+    }
+   },
+   {
+    "screen": "vl31pos",
+    "tab": "Material",
+    "target": "fcad",
+    "h": "<b>FeCadc/FePrfCns</b> (fecha de caducidad).",
+    "d": "",
+    "set": {
+     "fcad": "31.05.2028"
+    },
+    "crit": 1
+   },
+   {
+    "screen": "vl31n",
+    "target": "btn-Embalaje",
+    "h": "Volver al resumen y pulsar <b>Embalaje</b>.",
+    "d": "",
+    "set": {
+     "rows31": [
+      [
+       "",
+       "10",
+       "700192",
+       {
+        "v": "12.000",
+        "r": 1
+       },
+       "KG",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       "ELN",
+       "",
+       ""
+      ],
+      [
+       "",
+       "900001",
+       "700192",
+       {
+        "v": "7.000",
+        "r": 1
+       },
+       "KG",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       "ELN",
+       "0000000491",
+       "EWM1"
+      ],
+      [
+       "",
+       "900002",
+       "700192",
+       {
+        "v": "5.000",
+        "r": 1
+       },
+       "KG",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       "ELN",
+       "0000000492",
+       "EWM1"
+      ]
+     ]
+    }
+   },
+   {
+    "screen": "huemb",
+    "tab": "Prop.embalaje",
+    "target": "btn-autoemb",
+    "h": "Pestaña <b>Prop.embalaje</b> → embalaje automático con la <b>norma de embalaje</b>.",
+    "d": "Genera una HU por pallet (12 HU de 1.000 kg). Deben existir normas para todos los formatos: tambores 200/220/230, pallets 1.000 kg y los pendientes 1.200, 1.350 y 375.",
+    "set": {
+     "ttlhu": "Tratar un.manipulación p.entrega $ 1",
+     "hurows": [
+      [
+       "",
+       "2000004028",
+       "E",
+       "32",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491"
+      ],
+      [
+       "",
+       "2000004029",
+       "E",
+       "32",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491"
+      ],
+      [
+       "",
+       "2000004030",
+       "E",
+       "32",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491"
+      ],
+      [
+       "",
+       "2000004031",
+       "E",
+       "32",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491"
+      ],
+      [
+       "",
+       "2000004032",
+       "E",
+       "32",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491"
+      ],
+      [
+       "",
+       "2000004033",
+       "E",
+       "32",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491"
+      ],
+      [
+       "",
+       "2000004034",
+       "E",
+       "32",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491"
+      ],
+      [
+       "",
+       "2000004035",
+       "E",
+       "32",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000492"
+      ],
+      [
+       "",
+       "2000004036",
+       "E",
+       "32",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000492"
+      ],
+      [
+       "",
+       "2000004037",
+       "E",
+       "32",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000492"
+      ],
+      [
+       "",
+       "2000004038",
+       "E",
+       "32",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000492"
+      ],
+      [
+       "",
+       "2000004039",
+       "E",
+       "32",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000492"
+      ]
+     ],
+     "msg": "Un.manipulación generadas"
+    },
+    "crit": 1
+   },
+   {
+    "screen": "huemb",
+    "target": "btn-Grabar",
+    "h": "<b>Grabar</b>.",
+    "d": "",
+    "set": {}
+   },
+   {
+    "screen": "vl31n",
+    "target": "status",
+    "h": "Mensaje: entrega entrante 18… <b>distribuida a SGA</b> (enviada a eWM).",
+    "d": "",
+    "set": {
+     "nrodoc": "180000172",
+     "ttl": "Entrega entrante 180000172 Crear: Resumen",
+     "bultos": "12",
+     "msg": "Entrega entrante 180000172 grabada y distribuida a SGA"
+    }
+   },
+   {
+    "g": "4 · Cola de mensajes hacia eWM (/SCWM/MON)"
+   },
+   {
+    "screen": "easy",
+    "target": "tcode",
+    "h": "Ejecutar <b>/SCWM/MON</b> (Monitor de gestión de almacenes).",
+    "d": "",
+    "set": {
+     "tcode": "/SCWM/MON",
+     "msg": ""
+    }
+   },
+   {
+    "screen": "ewmsel",
+    "target": "nalm",
+    "h": "<b>Nº almacén</b>: PLG0.",
+    "d": "",
+    "set": {
+     "nalm": "PLG0"
+    }
+   },
+   {
+    "screen": "ewmsel",
+    "target": "monitor",
+    "h": "<b>Monitor</b>: SAP y <b>Ejecutar</b>.",
+    "d": "",
+    "set": {
+     "monitor": "SAP"
+    }
+   },
+   {
+    "screen": "ewmmon",
+    "target": "nd-Cola de mensajes",
+    "h": "Nodo <b>Herramientas → Cola de mensajes</b>; ejecutar sin filtro.",
+    "d": "⚠️ Revisar la cola es el primer paso obligado cada vez que se trabaja en el monitor.",
+    "set": {
+     "mview": "cola",
+     "colarows": [
+      [
+       "",
+       "🟢",
+       "↘",
+       {
+        "v": "Crear notificación de entrega entrante (de ERP)",
+        "t": 1
+       },
+       "PLG0",
+       {
+        "v": "Notificación de entrega entrante",
+        "t": 1
+       },
+       "180000172"
+      ],
+      [
+       "",
+       "🟢",
+       "↘",
+       {
+        "v": "Actualizar solicitud almacén tras creación/actualiz.lote",
+        "t": 1
+       },
+       "PLG0",
+       {
+        "v": "Lote",
+        "t": 1
+       },
+       ""
+      ],
+      [
+       "",
+       "🟢",
+       "↘",
+       {
+        "v": "Actualizar atrib.stock con atributos de lote modificados",
+        "t": 1
+       },
+       "PLG0",
+       {
+        "v": "Lote",
+        "t": 1
+       },
+       ""
+      ]
+     ]
+    },
+    "crit": 1
+   },
+   {
+    "screen": "ewmmon",
+    "target": "cola",
+    "h": "Seleccionar los mensajes en <b>verde</b> que vienen de MM.",
+    "d": "",
+    "set": {
+     "colarows": [
+      [
+       "☑",
+       "🟢",
+       "↘",
+       {
+        "v": "Crear notificación de entrega entrante (de ERP)",
+        "t": 1
+       },
+       "PLG0",
+       {
+        "v": "Notificación de entrega entrante",
+        "t": 1
+       },
+       "180000172"
+      ],
+      [
+       "☑",
+       "🟢",
+       "↘",
+       {
+        "v": "Actualizar solicitud almacén tras creación/actualiz.lote",
+        "t": 1
+       },
+       "PLG0",
+       {
+        "v": "Lote",
+        "t": 1
+       },
+       ""
+      ],
+      [
+       "☑",
+       "🟢",
+       "↘",
+       {
+        "v": "Actualizar atrib.stock con atributos de lote modificados",
+        "t": 1
+       },
+       "PLG0",
+       {
+        "v": "Lote",
+        "t": 1
+       },
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "screen": "ewmmon",
+    "target": "btn-procesar",
+    "h": "<b>Procesar</b> hasta que la cola quede limpia.",
+    "d": "",
+    "set": {
+     "colarows": [],
+     "msg": "Mensajes procesados"
+    }
+   },
+   {
+    "g": "5 · Entrada de mercancías en eWM"
+   },
+   {
+    "screen": "ewmmon",
+    "target": "nd-Entrega entrante",
+    "h": "Nodo <b>Entrada → Documentos → Entrega entrante</b>; filtrar por fecha de hoy y autor.",
+    "d": "",
+    "set": {
+     "mview": "entrada",
+     "monrows": [
+      [
+       "☑",
+       "🟩",
+       "180000172",
+       "INB",
+       {
+        "v": "Entrega entrante",
+        "t": 1
+       },
+       "No determinados",
+       "4500000443",
+       "LJARA",
+       "27.11.2026"
+      ]
+     ],
+     "msg": ""
+    }
+   },
+   {
+    "screen": "ewmmon",
+    "target": "monin",
+    "h": "Seleccionar la entrega entrante.",
+    "d": "",
+    "set": {}
+   },
+   {
+    "screen": "ewmmon",
+    "target": "btn-funciones",
+    "h": "Menú de <b>funciones</b> (engranaje).",
+    "d": "",
+    "set": {
+     "mmenu": [
+      "Visualizar inspección",
+      "Reimprimir entrega entrante",
+      "Crear WT en proceso de fondo",
+      "Mostrar doc.modificac.",
+      "Cargar anexos",
+      "Entrada de mercancías",
+      "Anular entrada de mercancías"
+     ]
+    }
+   },
+   {
+    "screen": "ewmmon",
+    "target": "mi-Entrada de mercancías",
+    "h": "Elegir <b>Entrada de mercancías</b>.",
+    "d": "El log debe indicar «Operación ejecutada con éxito».",
+    "set": {},
+    "crit": 1
+   },
+   {
+    "screen": "ewmmon",
+    "target": "status",
+    "h": "Revisar el log: «Operación ejecutada con éxito».",
+    "d": "",
+    "set": {
+     "mmenu": [],
+     "msg": "Operación ejecutada con éxito"
+    }
+   },
+   {
+    "g": "6 · Tareas de almacén al andén"
+   },
+   {
+    "screen": "ewmmon",
+    "target": "btn-fsig",
+    "h": "Con la entrega seleccionada: <b>Funciones siguientes → Tareas de almacén</b>.",
+    "d": "",
+    "set": {
+     "msg": ""
+    }
+   },
+   {
+    "screen": "ewmwt",
+    "tab": "Valores de propuesta",
+    "target": "wtreq",
+    "h": "Seleccionar el <b>lote</b> 0000000491 (7.000 kg).",
+    "d": "Se crea una tarea por HU.",
+    "set": {
+     "wtproc": "Entrada en",
+     "wtreqrows": [
+      [
+       "☑",
+       "◆",
+       "180000172",
+       "20",
+       "1010",
+       {
+        "v": "7.000",
+        "r": 1
+       },
+       "KG",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       "0000000491",
+       "F2"
+      ],
+      [
+       "",
+       "◆",
+       "180000172",
+       "30",
+       "1010",
+       {
+        "v": "5.000",
+        "r": 1
+       },
+       "KG",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       "0000000492",
+       "F2"
+      ]
+     ],
+     "ubproc": "9010 GR-ZONE",
+     "lotewt": "0000000491",
+     "ubdest": ""
+    }
+   },
+   {
+    "screen": "ewmwt",
+    "tab": "Valores de propuesta",
+    "target": "ubdest",
+    "h": "Pestaña <b>Valores de propuesta</b> · <b>Ubic. destino</b>: 1AR1 0001 <b>ANDEN.01</b>.",
+    "d": "O el andén que corresponda.",
+    "set": {
+     "ubdest": "1AR1 0001 ANDEN.01"
+    },
+    "crit": 1
+   },
+   {
+    "screen": "ewmwt",
+    "tab": "Valores de propuesta",
+    "target": "btn-Crear + grabar",
+    "h": "<b>Crear + grabar</b>: 7 HU → 7 tareas.",
+    "d": "",
+    "set": {
+     "msg": "7 tareas de almacén creadas"
+    }
+   },
+   {
+    "screen": "easy",
+    "target": "tcode",
+    "h": "Ejecutar <b>/SCWM/TO_CONF</b> (Confirmar tarea de almacén).",
+    "d": "",
+    "set": {
+     "tcode": "/SCWM/TO_CONF",
+     "msg": ""
+    }
+   },
+   {
+    "screen": "ewmconf",
+    "target": "whobusval",
+    "h": "<b>Búsqueda</b>: WHO Orden de almacén · número de la orden.",
+    "d": "",
+    "set": {
+     "whobusq": "WHO Orden de almacén",
+     "whobusval": "200000399",
+     "whorows": [
+      [
+       "☑",
+       "200000399",
+       "Pendientes",
+       "",
+       "",
+       "27.11.2026",
+       "LJARA"
+      ]
+     ],
+     "wtrows": [
+      [
+       "",
+       "200001344",
+       "Abiertos",
+       "1010",
+       "700192",
+       "0000000491",
+       "2000004028",
+       "1AR1",
+       "ANDEN.01",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG"
+      ],
+      [
+       "",
+       "200001345",
+       "Abiertos",
+       "1010",
+       "700192",
+       "0000000491",
+       "2000004029",
+       "1AR1",
+       "ANDEN.01",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG"
+      ],
+      [
+       "",
+       "200001346",
+       "Abiertos",
+       "1010",
+       "700192",
+       "0000000491",
+       "2000004030",
+       "1AR1",
+       "ANDEN.01",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG"
+      ],
+      [
+       "",
+       "200001347",
+       "Abiertos",
+       "1010",
+       "700192",
+       "0000000491",
+       "2000004031",
+       "1AR1",
+       "ANDEN.01",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG"
+      ],
+      [
+       "",
+       "200001348",
+       "Abiertos",
+       "1010",
+       "700192",
+       "0000000491",
+       "2000004032",
+       "1AR1",
+       "ANDEN.01",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG"
+      ],
+      [
+       "",
+       "200001349",
+       "Abiertos",
+       "1010",
+       "700192",
+       "0000000491",
+       "2000004033",
+       "1AR1",
+       "ANDEN.01",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG"
+      ],
+      [
+       "",
+       "200001350",
+       "Abiertos",
+       "1010",
+       "700192",
+       "0000000491",
+       "2000004034",
+       "1AR1",
+       "ANDEN.01",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG"
+      ]
+     ]
+    }
+   },
+   {
+    "screen": "ewmconf",
+    "target": "btn-Confirmar + grabar",
+    "h": "<b>Confirmar + grabar</b>.",
+    "d": "Las tareas quedan confirmadas y agrupadas en la orden de almacén.",
+    "set": {
+     "whorows": [
+      [
+       "☑",
+       "200000399",
+       "Confirmadas",
+       "",
+       "",
+       "27.11.2026",
+       "LJARA"
+      ]
+     ],
+     "wtrows": [
+      [
+       "",
+       "200001344",
+       "Confirmados",
+       "1010",
+       "700192",
+       "0000000491",
+       "2000004028",
+       "1AR1",
+       "ANDEN.01",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG"
+      ],
+      [
+       "",
+       "200001345",
+       "Confirmados",
+       "1010",
+       "700192",
+       "0000000491",
+       "2000004029",
+       "1AR1",
+       "ANDEN.01",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG"
+      ],
+      [
+       "",
+       "200001346",
+       "Confirmados",
+       "1010",
+       "700192",
+       "0000000491",
+       "2000004030",
+       "1AR1",
+       "ANDEN.01",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG"
+      ],
+      [
+       "",
+       "200001347",
+       "Confirmados",
+       "1010",
+       "700192",
+       "0000000491",
+       "2000004031",
+       "1AR1",
+       "ANDEN.01",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG"
+      ],
+      [
+       "",
+       "200001348",
+       "Confirmados",
+       "1010",
+       "700192",
+       "0000000491",
+       "2000004032",
+       "1AR1",
+       "ANDEN.01",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG"
+      ],
+      [
+       "",
+       "200001349",
+       "Confirmados",
+       "1010",
+       "700192",
+       "0000000491",
+       "2000004033",
+       "1AR1",
+       "ANDEN.01",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG"
+      ],
+      [
+       "",
+       "200001350",
+       "Confirmados",
+       "1010",
+       "700192",
+       "0000000491",
+       "2000004034",
+       "1AR1",
+       "ANDEN.01",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG"
+      ]
+     ],
+     "msg": "Orden de almacén 200000399 confirmada"
+    },
+    "crit": 1
+   },
+   {
+    "screen": "ewmwt",
+    "tab": "Valores de propuesta",
+    "target": "ubdest",
+    "h": "Repetir con el <b>segundo lote</b> 0000000492 → <b>ANDEN.02</b>.",
+    "d": "",
+    "set": {
+     "tcode": "/SCWM/MON",
+     "wtreqrows": [
+      [
+       "",
+       "◆",
+       "180000172",
+       "20",
+       "1010",
+       {
+        "v": "7.000",
+        "r": 1
+       },
+       "KG",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       "0000000491",
+       "F2"
+      ],
+      [
+       "☑",
+       "◆",
+       "180000172",
+       "30",
+       "1010",
+       {
+        "v": "5.000",
+        "r": 1
+       },
+       "KG",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       "0000000492",
+       "F2"
+      ]
+     ],
+     "lotewt": "0000000492",
+     "ubdest": "1AR1 0001 ANDEN.02",
+     "msg": "5 tareas de almacén creadas"
+    }
+   },
+   {
+    "screen": "ewmmon",
+    "target": "monstk",
+    "h": "Verificar en <b>Stock disponible</b>: las HU están en los andenes.",
+    "d": "",
+    "set": {
+     "tcode": "/SCWM/MON",
+     "mview": "stock",
+     "monrows": [
+      [
+       "",
+       "1AR1",
+       "ANDEN.01",
+       "2000004028",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "",
+       "1AR1",
+       "ANDEN.01",
+       "2000004029",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "",
+       "1AR1",
+       "ANDEN.01",
+       "2000004030",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "",
+       "1AR1",
+       "ANDEN.01",
+       "2000004031",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "",
+       "1AR1",
+       "ANDEN.01",
+       "2000004032",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "",
+       "1AR1",
+       "ANDEN.01",
+       "2000004033",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "",
+       "1AR1",
+       "ANDEN.01",
+       "2000004034",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "",
+       "1AR1",
+       "ANDEN.02",
+       "2000004035",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000492",
+       "F2"
+      ],
+      [
+       "",
+       "1AR1",
+       "ANDEN.02",
+       "2000004036",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000492",
+       "F2"
+      ],
+      [
+       "",
+       "1AR1",
+       "ANDEN.02",
+       "2000004037",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000492",
+       "F2"
+      ],
+      [
+       "",
+       "1AR1",
+       "ANDEN.02",
+       "2000004038",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000492",
+       "F2"
+      ],
+      [
+       "",
+       "1AR1",
+       "ANDEN.02",
+       "2000004039",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000492",
+       "F2"
+      ]
+     ],
+     "msg": ""
+    }
+   },
+   {
+    "g": "7 · Confirmación a MM y contabilización"
+   },
+   {
+    "screen": "ewmmon",
+    "target": "cola",
+    "h": "<b>Cola de mensajes</b>: mensajes de vuelta a MM.",
+    "d": "",
+    "set": {
+     "mview": "cola",
+     "colarows": [
+      [
+       "",
+       "🟢",
+       "↘",
+       {
+        "v": "Confirmar entrada de mercancías para entrega entr.(de EWM)",
+        "t": 1
+       },
+       "PLG0",
+       {
+        "v": "Entrega entrante",
+        "t": 1
+       },
+       "180000172"
+      ],
+      [
+       "",
+       "🟢",
+       "↘",
+       {
+        "v": "Confirmar descarga entrega entrante (de EWM)",
+        "t": 1
+       },
+       "PLG0",
+       {
+        "v": "Entrega entrante",
+        "t": 1
+       },
+       "180000172"
+      ]
+     ]
+    }
+   },
+   {
+    "screen": "ewmmon",
+    "target": "btn-procesar",
+    "h": "<b>Procesar</b> hasta dejarla vacía.",
+    "d": "",
+    "set": {
+     "colarows": [],
+     "msg": "Mensajes procesados"
+    }
+   },
+   {
+    "screen": "easy",
+    "target": "tcode",
+    "h": "Ejecutar <b>VL33N</b> con la entrega 180000172.",
+    "d": "",
+    "set": {
+     "tcode": "VL33N",
+     "msg": ""
+    }
+   },
+   {
+    "screen": "vl31n",
+    "tab": "Resumen de status",
+    "target": "stat31",
+    "h": "Pestaña <b>Resumen de status</b>: completado.",
+    "d": "",
+    "set": {
+     "ttl": "Entrega entrante 180000172 Visualizar: Resumen",
+     "freal": "27.11.2026",
+     "statrows": [
+      [
+       "Status de picking/almacenaje",
+       "Completado"
+      ],
+      [
+       "Status de entrada de mercancías",
+       "Completado"
+      ],
+      [
+       "Status de gestión de almacenes",
+       "Completado"
+      ],
+      [
+       "Status global",
+       "Completado"
+      ]
+     ]
+    },
+    "tc": "VL33N"
+   },
+   {
+    "screen": "vl31n",
+    "tab": "Resumen de status",
+    "target": "btn-Flujo",
+    "h": "<b>Flujo de documentos</b>: HU y entrada de mercancías 50…",
+    "d": "",
+    "set": {},
+    "tc": "VL33N"
+   },
+   {
+    "screen": "reporte",
+    "target": "rep",
+    "h": "Documento de material → documento contable: <b>mercadería en tránsito → mercaderías</b>.",
+    "d": "Desde la contabilización el stock queda en libre utilización para Comercial, aunque siga físicamente en el andén.",
+    "set": {
+     "ttl": "Visualizar documento contable",
+     "reptit": "Entrada de mercancías 5000000912 · CL12",
+     "repcols": [
+      {
+       "t": "Clv",
+       "w": 40
+      },
+      {
+       "t": "Cuenta",
+       "w": 300
+      },
+      {
+       "t": "Importe",
+       "w": 120
+      },
+      {
+       "t": "Lote",
+       "w": 110
+      }
+     ],
+     "repfilas": [
+      [
+       "89",
+       "MERCADERIAS",
+       {
+        "v": "15.050,00",
+        "r": 1
+       },
+       "0000000491"
+      ],
+      [
+       "89",
+       "MERCADERIAS",
+       {
+        "v": "10.750,00",
+        "r": 1
+       },
+       "0000000492"
+      ],
+      [
+       "96",
+       "MERCADERIA EN TRANSITO",
+       {
+        "v": "25.800,00-",
+        "r": 1
+       },
+       ""
+      ]
+     ],
+     "msg": ""
+    },
+    "tc": "VL33N"
+   }
+  ]
+ },
+ {
+  "slug": "ewm-almacenamiento",
+  "tx": "/SCWM/MON",
+  "titulo": "WMS · Almacenamiento",
+  "sub": "Etapa 2/4 · andén → galpón (clase de proceso 9999) · control de stock",
+  "modulo": "WMS",
+  "soc": "CL12",
+  "man": "MAN-WM-02",
+  "pdf": "Manuales_v2/MAN-WM-02_WMS_Almacenamiento.pdf",
+  "pasos": [
+   {
+    "g": "1 · Acceso al monitor"
+   },
+   {
+    "screen": "easy",
+    "target": "tcode",
+    "h": "Ejecutar <b>/SCWM/MON</b>.",
+    "d": "Etapa 2 del flujo eWM: las HU recibidas están en el andén con stock en libre utilización; se ubican en el galpón.",
+    "set": {
+     "tcode": "/SCWM/MON"
+    }
+   },
+   {
+    "screen": "ewmsel",
+    "target": "nalm",
+    "h": "<b>Nº almacén</b>: PLG0.",
+    "d": "",
+    "set": {
+     "nalm": "PLG0"
+    }
+   },
+   {
+    "screen": "ewmsel",
+    "target": "monitor",
+    "h": "<b>Monitor</b>: SAP y <b>Ejecutar</b>.",
+    "d": "",
+    "set": {
+     "monitor": "SAP"
+    }
+   },
+   {
+    "screen": "ewmmon",
+    "target": "nd-Cola de mensajes",
+    "h": "Revisar la <b>cola de mensajes</b> antes de mover stock.",
+    "d": "Debe estar vacía.",
+    "set": {
+     "mview": "cola",
+     "colarows": []
+    },
+    "crit": 1
+   },
+   {
+    "g": "2 · Identificar las HU en el andén"
+   },
+   {
+    "screen": "ewmmon",
+    "target": "nd-Stock disponible",
+    "h": "<b>/SCWM/MON → Stock y ubicación → Stock disponible</b>: filtrar por producto y andén.",
+    "d": "Lo ejecuta el gruero; en el demo se hizo de forma administrativa.",
+    "set": {
+     "monrows": [
+      [
+       "",
+       "1AR1",
+       "ANDEN.01",
+       "2000004028",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "",
+       "1AR1",
+       "ANDEN.01",
+       "2000004029",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "",
+       "1AR1",
+       "ANDEN.01",
+       "2000004030",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "",
+       "1AR1",
+       "ANDEN.01",
+       "2000004031",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "",
+       "1AR1",
+       "ANDEN.01",
+       "2000004032",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "",
+       "1AR1",
+       "ANDEN.01",
+       "2000004033",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "",
+       "1AR1",
+       "ANDEN.01",
+       "2000004034",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ]
+     ],
+     "tcode": "/SCWM/MON",
+     "mview": "stock"
+    }
+   },
+   {
+    "screen": "ewmmon",
+    "target": "monstk",
+    "h": "Seleccionar las <b>HU</b> del andén.",
+    "d": "",
+    "set": {
+     "monrows": [
+      [
+       "☑",
+       "1AR1",
+       "ANDEN.01",
+       "2000004028",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "☑",
+       "1AR1",
+       "ANDEN.01",
+       "2000004029",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "☑",
+       "1AR1",
+       "ANDEN.01",
+       "2000004030",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "☑",
+       "1AR1",
+       "ANDEN.01",
+       "2000004031",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "☑",
+       "1AR1",
+       "ANDEN.01",
+       "2000004032",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "☑",
+       "1AR1",
+       "ANDEN.01",
+       "2000004033",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "☑",
+       "1AR1",
+       "ANDEN.01",
+       "2000004034",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ]
+     ]
+    }
+   },
+   {
+    "g": "3 · Tarea de almacén al galpón"
+   },
+   {
+    "screen": "ewmmon",
+    "target": "btn-crwt",
+    "h": "<b>Crear tarea de almacén</b> con clase de proceso <b>9999</b>.",
+    "d": "",
+    "set": {}
+   },
+   {
+    "screen": "ewmmon",
+    "target": "btn-crwt",
+    "h": "En <b>Ubic. destino</b> pulsar <b>F4</b>: lista de ubicaciones del galpón con la columna <b>Vacío</b>.",
+    "d": "Tipo de almacén 1G17, área 0001, tipo de ubicación P001. Elegir una ubicación vacía.",
+    "set": {
+     "msg": "Ubicación de destino: 43 entradas"
+    }
+   },
+   {
+    "screen": "ewmmon",
+    "target": "btn-crwt",
+    "h": "<b>Ubic. destino</b>: ubicación del galpón permitido (ej. galpón 17, <b>LG.G24B.F018</b>).",
+    "d": "⚠️ El sistema sólo acepta ubicaciones del galpón parametrizado para la clase del producto.",
+    "set": {
+     "msg": "Ubicación de destino LG.G24B.F018 · 7 tareas y 1 orden de almacén creadas"
+    },
+    "crit": 1
+   },
+   {
+    "screen": "ewmmon",
+    "target": "btn-crwt",
+    "h": "Confirmar la orden de almacén en primer plano.",
+    "d": "",
+    "set": {
+     "msg": "Orden de almacén confirmada"
+    }
+   },
+   {
+    "g": "4 · Verificación"
+   },
+   {
+    "screen": "ewmmon",
+    "target": "monstk",
+    "h": "Verificar en <b>Stock disponible</b> que las HU quedaron en el galpón.",
+    "d": "",
+    "set": {
+     "monrows": [
+      [
+       "",
+       "1G17",
+       "LG.G24B.F018",
+       "2000004028",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "",
+       "1G17",
+       "LG.G24B.F018",
+       "2000004029",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "",
+       "1G17",
+       "LG.G24B.F018",
+       "2000004030",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "",
+       "1G17",
+       "LG.G24B.F018",
+       "2000004031",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "",
+       "1G17",
+       "LG.G24B.F018",
+       "2000004032",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "",
+       "1G17",
+       "LG.G24B.F018",
+       "2000004033",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ],
+      [
+       "",
+       "1G17",
+       "LG.G24B.F018",
+       "2000004034",
+       "700192",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG",
+       "0000000491",
+       "F2"
+      ]
+     ],
+     "msg": ""
+    }
+   },
+   {
+    "screen": "ewmmon",
+    "target": "nd-Stock disponible",
+    "h": "Control periódico: <b>Stock y ubicación → Stock disponible</b> por producto, ubicación, HU y lote.",
+    "d": "También: Stock físico, Resumen de stocks y Unidad de manipulación. En MM el stock se ve en <b>MMBE</b> por lote (almacén EWM1/EWM2).",
+    "set": {}
+   }
+  ]
+ },
+ {
+  "slug": "ewm-picking",
+  "tx": "VA01 · VL01N · /SCWM/MON · RF",
+  "titulo": "WMS · Picking",
+  "sub": "Etapa 3/4 · nota de venta → entrega de salida → tareas → picking RF a GI-ZONE",
+  "modulo": "WMS",
+  "soc": "CL12",
+  "man": "MAN-WM-03",
+  "pdf": "Manuales_v2/MAN-WM-03_WMS_Picking.pdf",
+  "pasos": [
+   {
+    "g": "1 · Nota de venta (VA01)"
+   },
+   {
+    "screen": "easy",
+    "target": "tcode",
+    "h": "Ejecutar <b>VA01</b>.",
+    "d": "",
+    "set": {
+     "tcode": "VA01"
+    }
+   },
+   {
+    "screen": "selini",
+    "target": "clasepedido",
+    "h": "<b>Clase de pedido ZDF</b> (distribución local).",
+    "d": "",
+    "set": {
+     "ttl": "Crear documentos de ventas",
+     "btns": [
+      "Continuar"
+     ],
+     "top": [
+      {
+       "lb": "Clase de pedido:",
+       "lw": 150,
+       "req": 1,
+       "k": "clasepedido",
+       "w": 50,
+       "f4": 1
+      }
+     ],
+     "gcampos": [
+      {
+       "lb": "Organización ventas:",
+       "lw": 150,
+       "k": "orgventas",
+       "w": 50
+      },
+      {
+       "lb": "Canal distribución:",
+       "lw": 150,
+       "k": "canal",
+       "w": 36
+      },
+      {
+       "lb": "Sector:",
+       "lw": 150,
+       "k": "sector",
+       "w": 36
+      }
+     ],
+     "clasepedido": "ZDF"
+    }
+   },
+   {
+    "screen": "selini",
+    "target": "orgventas",
+    "h": "<b>Organización de ventas</b> CL12.",
+    "d": "",
+    "set": {
+     "orgventas": "CL12",
+     "canal": "10",
+     "sector": "70"
+    }
+   },
+   {
+    "screen": "sdres",
+    "tab": "Ventas",
+    "target": "solicitante",
+    "h": "<b>Solicitante</b>: buscar el cliente y elegir la <b>dirección estándar</b>.",
+    "d": "",
+    "set": {
+     "ttl": "Crear Distr. Fact. Vta: Resumen",
+     "solicitante": "11058",
+     "solicitanted": "INDUSTRIA DE BALATAS SPA, VITACURA 2969, SANTIAGO-LAS CONDES",
+     "moneda": "USD"
+    }
+   },
+   {
+    "screen": "sdres",
+    "tab": "Ventas",
+    "target": "refcliente",
+    "h": "<b>Ref. cliente</b>: orden de compra del cliente.",
+    "d": "",
+    "set": {
+     "refcliente": "OC 7781"
+    }
+   },
+   {
+    "screen": "sdres",
+    "tab": "Ventas",
+    "target": "frefcli",
+    "h": "<b>Fecha ref. cliente</b>.",
+    "d": "",
+    "set": {
+     "frefcli": "26.11.2026"
+    }
+   },
+   {
+    "screen": "sdres",
+    "tab": "Ventas",
+    "target": "moneda",
+    "h": "Cabecera: revisar <b>moneda</b> e interlocutores; en <b>Textos</b>, información para operaciones y observación de factura.",
+    "d": "",
+    "set": {}
+   },
+   {
+    "screen": "sdres",
+    "tab": "Ventas",
+    "target": "col-posvta-Material",
+    "h": "Posición · <b>Material</b>.",
+    "d": "",
+    "set": {
+     "filas": [
+      [
+       "",
+       "10",
+       "700192",
+       "",
+       {
+        "v": "",
+        "r": 1
+       },
+       "KG",
+       "",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       "",
+       "TAN",
+       "",
+       "27.11.2026",
+       "CLD2"
+      ]
+     ]
+    }
+   },
+   {
+    "screen": "sdres",
+    "tab": "Ventas",
+    "target": "col-posvta-Cantidad de pedido",
+    "h": "<b>Cantidad de pedido</b>: 5.000 KG.",
+    "d": "",
+    "set": {
+     "filas": [
+      [
+       "",
+       "10",
+       "700192",
+       "",
+       {
+        "v": "5.000",
+        "r": 1
+       },
+       "KG",
+       "",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       "",
+       "TAN",
+       "",
+       "27.11.2026",
+       "CLD2"
+      ]
+     ],
+     "neto": "11.500,00"
+    }
+   },
+   {
+    "screen": "sdpos",
+    "tab": "Ventas A",
+    "target": "lote",
+    "h": "Datos de posición → <b>Ventas A</b>: <b>Lote</b> (opcional).",
+    "d": "Si se deja vacío, eWM determina el lote al crear las tareas.",
+    "set": {
+     "ttlpos": "Crear Distr. Fact. Vta: Datos de posición",
+     "materialpos": "700192",
+     "materialposd": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+     "cantpos": "5.000",
+     "lote": ""
+    }
+   },
+   {
+    "screen": "sdpos",
+    "tab": "Ventas A",
+    "target": "clval",
+    "h": "<b>Clase de valoración</b> DIST LO GE.",
+    "d": "",
+    "set": {
+     "clval": "DIST LO GE"
+    }
+   },
+   {
+    "screen": "sdpos",
+    "tab": "Condiciones",
+    "target": "cond",
+    "h": "Pestaña <b>Condiciones</b>: revisar el precio (habitualmente en USD).",
+    "d": "",
+    "set": {
+     "condrows": [
+      [
+       "",
+       "",
+       "PR00",
+       {
+        "v": "Precio",
+        "t": 1
+       },
+       {
+        "v": "2,30",
+        "r": 1
+       },
+       "USD",
+       {
+        "v": "1",
+        "r": 1
+       },
+       "KG",
+       {
+        "v": "11.500,00",
+        "r": 1
+       },
+       "USD",
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "screen": "sdpos",
+    "tab": "Repartos",
+    "target": "repartos",
+    "h": "Pestaña <b>Repartos</b>: existe <b>cantidad confirmada</b> para la fecha de entrega.",
+    "d": "",
+    "set": {
+     "reprows": [
+      [
+       "CP",
+       "27.11.2026",
+       {
+        "v": "5.000",
+        "r": 1
+       },
+       "KG",
+       {
+        "v": "5.000",
+        "r": 1
+       },
+       ""
+      ]
+     ]
+    },
+    "crit": 1
+   },
+   {
+    "screen": "sdres",
+    "tab": "Ventas",
+    "target": "btn-Grabar",
+    "h": "<b>Grabar</b>.",
+    "d": "Si el cliente supera su límite de crédito, Credit Management advierte y la entrega queda bloqueada hasta ajustar el límite o liberar el pedido.",
+    "set": {
+     "nrodoc": "1611",
+     "msg": "Pedido de venta 1611 grabado"
+    }
+   },
+   {
+    "g": "2 · Entrega de salida (VL01N)"
+   },
+   {
+    "screen": "easy",
+    "target": "tcode",
+    "h": "Ejecutar <b>VL01N</b>.",
+    "d": "",
+    "set": {
+     "tcode": "VL01N",
+     "msg": ""
+    }
+   },
+   {
+    "screen": "selini",
+    "target": "puesto",
+    "h": "<b>Puesto de expedición</b>: CLD2.",
+    "d": "",
+    "set": {
+     "ttl": "Crear entrega de salida con referencia a pedido",
+     "btns": [
+      "Continuar"
+     ],
+     "gtit": "Documento de ventas",
+     "top": [
+      {
+       "lb": "Puesto de expedición:",
+       "lw": 170,
+       "req": 1,
+       "k": "puesto",
+       "w": 50,
+       "f4": 1
+      }
+     ],
+     "gcampos": [
+      {
+       "lb": "Pedido:",
+       "lw": 170,
+       "k": "pedido",
+       "w": 110
+      }
+     ],
+     "puesto": "CLD2",
+     "pedido": ""
+    }
+   },
+   {
+    "screen": "selini",
+    "target": "pedido",
+    "h": "<b>Pedido</b>: número de la nota de venta y Enter.",
+    "d": "Si aparece bloqueo de crédito: ajustar en <b>UKM_BP</b> y volver a crear la entrega.",
+    "set": {
+     "pedido": "1611"
+    }
+   },
+   {
+    "screen": "vlres",
+    "tab": "Picking",
+    "target": "col-posvl-Alm.",
+    "h": "Posición · <b>Alm.</b>: <b>EWM1</b>.",
+    "d": "⚠️ No indicar lote: eWM lo determina.",
+    "set": {
+     "ttl": "Crear Entrega de salida: Resumen",
+     "nrodoc": "$ 1",
+     "fdoc": "27.11.2026",
+     "destinatario": "11058",
+     "destinatariod": "INDUSTRIA DE BALATAS SPA",
+     "puesto": "CLD2",
+     "vlrows": [
+      [
+       "",
+       "10",
+       "700192",
+       {
+        "v": "5.000",
+        "r": 1
+       },
+       "KG",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       "TAN",
+       "CLD2",
+       "EWM1",
+       "",
+       {
+        "v": "",
+        "r": 1
+       }
+      ]
+     ]
+    },
+    "crit": 1
+   },
+   {
+    "screen": "vlres",
+    "tab": "Picking",
+    "target": "btn-Grabar",
+    "h": "<b>Grabar</b>: número de guía 80…",
+    "d": "",
+    "set": {
+     "nrodoc": "80000142",
+     "msg": "Entrega de salida 80000142 grabada"
+    }
+   },
+   {
+    "g": "3 · Orden de entrega de salida y tareas (eWM)"
+   },
+   {
+    "screen": "easy",
+    "target": "tcode",
+    "h": "Ejecutar <b>/SCWM/MON</b> con almacén PLG0.",
+    "d": "",
+    "set": {
+     "tcode": "/SCWM/MON",
+     "msg": ""
+    }
+   },
+   {
+    "screen": "ewmmon",
+    "target": "cola",
+    "h": "<b>Cola de mensajes</b>: solicitud de entrega de salida desde MM.",
+    "d": "",
+    "set": {
+     "mview": "cola",
+     "colarows": [
+      [
+       "",
+       "🟢",
+       "↘",
+       {
+        "v": "Crear solicitud de entrega de salida (de ERP)",
+        "t": 1
+       },
+       "PLG0",
+       {
+        "v": "Solicitud de entrega de salida",
+        "t": 1
+       },
+       "80000142"
+      ]
+     ]
+    }
+   },
+   {
+    "screen": "ewmmon",
+    "target": "btn-procesar",
+    "h": "<b>Procesar</b>.",
+    "d": "",
+    "set": {
+     "colarows": [],
+     "msg": "Mensajes procesados"
+    }
+   },
+   {
+    "screen": "ewmmon",
+    "target": "nd-Orden de entrega de salida",
+    "h": "Nodo <b>Salida → Documentos → Orden de entrega de salida</b>; filtrar por fecha y autor.",
+    "d": "",
+    "set": {
+     "mview": "salida",
+     "monrows": [
+      [
+       "☑",
+       "🟩",
+       "80000142",
+       "OUTB",
+       {
+        "v": "Orden de entrega de salida",
+        "t": 1
+       },
+       "PLG0",
+       "11058",
+       "No iniciada",
+       "No iniciada"
+      ]
+     ],
+     "msg": ""
+    }
+   },
+   {
+    "screen": "ewmmon",
+    "target": "btn-funciones",
+    "h": "Funciones → <b>Crear WT en proceso de fondo</b>.",
+    "d": "El algoritmo elige las HU: 5 tareas, una por pallet, del lote más antiguo.",
+    "set": {
+     "mmenu": [
+      "Crear WT en proceso de fondo",
+      "Reimprimir",
+      "Mostrar doc.modificac."
+     ]
+    }
+   },
+   {
+    "screen": "ewmmon",
+    "target": "mi-Crear WT en proceso de fondo",
+    "h": "Ejecutar.",
+    "d": "",
+    "set": {}
+   },
+   {
+    "screen": "ewmmon",
+    "target": "status",
+    "h": "Mensaje: 5 tareas de almacén creadas.",
+    "d": "",
+    "set": {
+     "mmenu": [],
+     "msg": "5 tareas de almacén creadas para 1 solicitudes de almacén"
+    }
+   },
+   {
+    "screen": "easy",
+    "target": "tcode",
+    "h": "Ejecutar <b>/SCWM/TO_CONF</b> y buscar la orden de almacén.",
+    "d": "",
+    "set": {
+     "tcode": "/SCWM/TO_CONF",
+     "msg": ""
+    }
+   },
+   {
+    "screen": "ewmconf",
+    "target": "col-wtp-Lote",
+    "h": "Revisar el <b>lote</b> y las <b>HU</b> que propone el sistema.",
+    "d": "eWM propone las HU según la estrategia de salida (lote más antiguo); el operador las confirma en el picking RF.",
+    "set": {
+     "whobusq": "WHO Orden de almacén",
+     "whobusval": "200000402",
+     "whorows": [
+      [
+       "",
+       "200000402",
+       "Pendientes",
+       "",
+       "",
+       "27.11.2026",
+       "LJARA"
+      ]
+     ],
+     "wtrows": [
+      [
+       "",
+       "200001368",
+       "Abiertos",
+       "2010",
+       "700192",
+       "0000000481",
+       "2000004004",
+       "9020",
+       "GI-ZONE",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG"
+      ],
+      [
+       "",
+       "200001369",
+       "Abiertos",
+       "2010",
+       "700192",
+       "0000000481",
+       "2000004005",
+       "9020",
+       "GI-ZONE",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG"
+      ],
+      [
+       "",
+       "200001370",
+       "Abiertos",
+       "2010",
+       "700192",
+       "0000000481",
+       "2000004006",
+       "9020",
+       "GI-ZONE",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG"
+      ],
+      [
+       "",
+       "200001371",
+       "Abiertos",
+       "2010",
+       "700192",
+       "0000000481",
+       "2000004007",
+       "9020",
+       "GI-ZONE",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG"
+      ],
+      [
+       "",
+       "200001372",
+       "Abiertos",
+       "2010",
+       "700192",
+       "0000000481",
+       "2000004008",
+       "9020",
+       "GI-ZONE",
+       {
+        "v": "1.000",
+        "r": 1
+       },
+       "KG"
+      ]
+     ]
+    }
+   },
+   {
+    "screen": "ewmconf",
+    "target": "ejecutor",
+    "h": "Editar la orden: <b>Ejecutor</b> (operador).",
+    "d": "",
+    "set": {
+     "whodet": 1,
+     "whonro": "200000402",
+     "whoautor": "LJARA",
+     "whostat": "Pendientes",
+     "ejecutor": "OPERADOR01"
+    }
+   },
+   {
+    "screen": "ewmconf",
+    "target": "cola",
+    "h": "<b>Cola</b> de salida.",
+    "d": "",
+    "set": {
+     "cola": "SALIDA"
+    }
+   },
+   {
+    "screen": "ewmconf",
+    "target": "btn-Grabar",
+    "h": "<b>Grabar</b>.",
+    "d": "",
+    "set": {
+     "msg": "Orden de almacén 200000402 grabada"
+    }
+   },
+   {
+    "g": "4 · Picking con capturador RF (/SCWM/RFUI)"
+   },
+   {
+    "screen": "rf",
+    "target": "btn-01 Picking",
+    "h": "Menú RF: <b>01 Picking</b> → tarea por orden de almacén.",
+    "d": "Lo ejecuta el gruero.",
+    "set": {
+     "rfview": "menu",
+     "msg": ""
+    },
+    "tc": "/SCWM/RFUI"
+   },
+   {
+    "screen": "rf",
+    "target": "rford",
+    "h": "Ingresar el número de <b>orden de almacén</b>.",
+    "d": "",
+    "set": {
+     "rfview": "orden",
+     "rford": "200000402"
+    }
+   },
+   {
+    "screen": "rf",
+    "target": "rfubpr",
+    "h": "Confirmar la <b>ubicación de origen</b>.",
+    "d": "",
+    "set": {
+     "rfview": "hu",
+     "rfubpr": "LG.G24B.F025",
+     "rfproddesc": "FIBRA DE VIDRIO PIC 3.0MM",
+     "rfctdp": "1.000"
+    }
+   },
+   {
+    "screen": "rf",
+    "target": "rfumpor",
+    "h": "Leer la <b>HU</b> de origen.",
+    "d": "",
+    "set": {
+     "rfumpor": "2000004004"
+    }
+   },
+   {
+    "screen": "rf",
+    "target": "rfprod",
+    "h": "Confirmar el <b>producto</b>.",
+    "d": "",
+    "set": {
+     "rfprod": "700192"
+    }
+   },
+   {
+    "screen": "rf",
+    "target": "rflote",
+    "h": "Confirmar el <b>lote</b>.",
+    "d": "",
+    "set": {
+     "rflote": "0000000481"
+    }
+   },
+   {
+    "screen": "rf",
+    "target": "rfctdr",
+    "h": "Confirmar la <b>cantidad</b>.",
+    "d": "",
+    "set": {
+     "rfctdr": "1.000"
+    }
+   },
+   {
+    "screen": "rf",
+    "target": "rfumpdes",
+    "h": "Confirmar la <b>HU de destino</b> y repetir por cada HU.",
+    "d": "Hoy son cinco lecturas por pallet; leer sólo la HU sería una mejora.",
+    "set": {
+     "rfumpdes": "2000004004"
+    }
+   },
+   {
+    "screen": "rf",
+    "target": "rfubdest",
+    "h": "Al terminar: confirmar la <b>ubicación de destino GI-ZONE</b> por cada HU.",
+    "d": "",
+    "set": {
+     "rfview": "dest",
+     "rfumpr": "4",
+     "rfubdest": "9020 GI-ZONE",
+     "rfumpdes": "2000004005"
+    },
+    "crit": 1
+   },
+   {
+    "screen": "rf",
+    "target": "btn-F7 Atrás",
+    "h": "Salir con <b>F7</b> (retroceder) y <b>F1</b> (grabar).",
+    "d": "",
+    "set": {}
+   }
+  ]
+ },
+ {
+  "slug": "ewm-despacho",
+  "tx": "/SCWM/PRDO · VL02N",
+  "titulo": "WMS · Despacho",
+  "sub": "Etapa 4/4 · salida de mercancías → documentos → transporte → DTE",
+  "modulo": "WMS",
+  "soc": "CL12",
+  "man": "MAN-WM-04",
+  "pdf": "Manuales_v2/MAN-WM-04_WMS_Despacho.pdf",
+  "pasos": [
+   {
+    "g": "0 · Punto de partida"
+   },
+   {
+    "screen": "easy",
+    "target": "tcode",
+    "h": "Requisito: picking <b>completado</b> y HU en <b>GI-ZONE</b> (MAN-WM-03).",
+    "d": "Etapa 4 del flujo eWM.",
+    "set": {
+     "tcode": "/SCWM/PRDO"
+    },
+    "crit": 1
+   },
+   {
+    "g": "5 · Salida de mercancías"
+   },
+   {
+    "screen": "easy",
+    "target": "tcode",
+    "h": "Ejecutar <b>/SCWM/PRDO</b> (orden de entrega de salida).",
+    "d": "",
+    "set": {
+     "tcode": "/SCWM/PRDO"
+    }
+   },
+   {
+    "screen": "ewmprd",
+    "tab": "Estado",
+    "target": "col-prd-Stat.pick.",
+    "h": "Revisar que el <b>picking</b> esté <b>Completado</b>.",
+    "d": "",
+    "set": {
+     "prdout": 1,
+     "prddoc": "80000142",
+     "prdrows": [
+      [
+       "☑",
+       "80000142",
+       {
+        "v": "Orden de entrega de salida",
+        "t": 1
+       },
+       "PLG0",
+       "PLG0",
+       "Completadas",
+       "Completadas",
+       "No Iniciada",
+       "No Iniciada"
+      ]
+     ],
+     "prdstatrows": [
+      [
+       "DER",
+       "Picking (planificado)",
+       "9",
+       "Completadas",
+       "27.11.2026",
+       "LJARA"
+      ],
+      [
+       "DGD",
+       "Salida mercancías y distribuc.",
+       "1",
+       "No Iniciada",
+       "27.11.2026",
+       "LJARA"
+      ]
+     ]
+    },
+    "tc": "/SCWM/PRDO"
+   },
+   {
+    "screen": "ewmprd",
+    "tab": "Estado",
+    "target": "btn-Sal.mercancías",
+    "h": "Seleccionar la orden y <b>Sal. mercancías</b>.",
+    "d": "⚠️ Mientras no se contabilice la salida, las tareas se pueden anular; después la reversa exige devolución y nota de crédito.",
+    "set": {
+     "prdrows": [
+      [
+       "☑",
+       "80000142",
+       {
+        "v": "Orden de entrega de salida",
+        "t": 1
+       },
+       "PLG0",
+       "PLG0",
+       "Completadas",
+       "Completadas",
+       "No Iniciada",
+       "Completadas"
+      ]
+     ],
+     "msg": "Salida de mercancías contabilizada"
+    },
+    "crit": 1,
+    "tc": "/SCWM/PRDO"
+   },
+   {
+    "screen": "ewmmon",
+    "target": "btn-procesar",
+    "h": "<b>Cola de mensajes</b>: procesar hasta dejarla vacía (incluida la confirmación de la confirmación).",
+    "d": "",
+    "set": {
+     "tcode": "/SCWM/MON",
+     "mview": "cola",
+     "colarows": [],
+     "msg": "Mensajes procesados"
+    },
+    "tc": "/SCWM/MON"
+   },
+   {
+    "screen": "easy",
+    "target": "tcode",
+    "h": "Verificar en <b>MMBE</b> que el lote se rebajó.",
+    "d": "",
+    "set": {
+     "tcode": "MMBE",
+     "msg": ""
+    }
+   },
+   {
+    "g": "6 · Documentos y transporte (VL02N)"
+   },
+   {
+    "screen": "easy",
+    "target": "tcode",
+    "h": "Ejecutar <b>VL02N</b> con la entrega 80…",
+    "d": "",
+    "set": {
+     "tcode": "VL02N"
+    }
+   },
+   {
+    "screen": "vlres",
+    "tab": "Resumen de status",
+    "target": "statvl",
+    "h": "Pestaña <b>Resumen de status</b>: MM completado.",
+    "d": "",
+    "set": {
+     "nrodoc": "80000142",
+     "fdoc": "27.11.2026",
+     "destinatario": "11058",
+     "destinatariod": "INDUSTRIA DE BALATAS SPA",
+     "puesto": "CLD2",
+     "vlrows": [
+      [
+       "",
+       "10",
+       "700192",
+       {
+        "v": "5.000",
+        "r": 1
+       },
+       "KG",
+       {
+        "v": "FIBRA DE VIDRIO PIC 3.0MM SC 25KG JUSHI",
+        "t": 1
+       },
+       "TAN",
+       "CLD2",
+       "EWM1",
+       "",
+       {
+        "v": "",
+        "r": 1
+       }
+      ]
+     ],
+     "vltabs": [
+      "Datos Transporte Chile",
+      "Resumen de status",
+      "Picking",
+      "Carga",
+      "Transporte"
+     ],
+     "ttl": "Guía Despacho Elect. 80000142 Modificar: Resumen",
+     "statrows": [
+      [
+       "Status de picking",
+       "Completado"
+      ],
+      [
+       "Status de salida de mercancías",
+       "Completado"
+      ],
+      [
+       "Status de gestión de almacenes",
+       "Completado"
+      ]
+     ]
+    },
+    "tc": "VL02N"
+   },
+   {
+    "screen": "vlres",
+    "tab": "Resumen de status",
+    "target": "btn-Flujo",
+    "h": "<b>Flujo de documentos</b>: salida de mercancías y documento contable de costo.",
+    "d": "",
+    "set": {},
+    "tc": "VL02N"
+   },
+   {
+    "screen": "vlres",
+    "tab": "Datos Transporte Chile",
+    "target": "transpnom",
+    "h": "Cabecera → <b>Datos Transporte Chile</b>: <b>Nombre transportista</b>.",
+    "d": "⚠️ Sólo se habilita después de la salida de mercancías. Hoy se escribe a mano; se pidió que sea un interlocutor o una tabla.",
+    "set": {
+     "ttl": "Guía Despacho Elect. 80000142 Modificar: Detalle cabecera",
+     "transpnom": "TRANSPORTES DEL SUR"
+    },
+    "crit": 1,
+    "tc": "VL02N"
+   },
+   {
+    "screen": "vlres",
+    "tab": "Datos Transporte Chile",
+    "target": "transprut",
+    "h": "<b>RUT transportista</b>.",
+    "d": "",
+    "set": {
+     "transprut": "76.123.456-7"
+    },
+    "tc": "VL02N"
+   },
+   {
+    "screen": "vlres",
+    "tab": "Datos Transporte Chile",
+    "target": "condnom",
+    "h": "<b>Nombre conductor</b>.",
+    "d": "",
+    "set": {
+     "condnom": "CONDUCTOR DE PRUEBA"
+    },
+    "tc": "VL02N"
+   },
+   {
+    "screen": "vlres",
+    "tab": "Datos Transporte Chile",
+    "target": "condrut",
+    "h": "<b>RUT conductor</b>.",
+    "d": "",
+    "set": {
+     "condrut": "12.345.678-9"
+    },
+    "tc": "VL02N"
+   },
+   {
+    "screen": "vlres",
+    "tab": "Datos Transporte Chile",
+    "target": "patente",
+    "h": "<b>Patente vehículo</b>.",
+    "d": "",
+    "set": {
+     "patente": "ABCD12"
+    },
+    "tc": "VL02N"
+   },
+   {
+    "screen": "vlres",
+    "tab": "Datos Transporte Chile",
+    "target": "btn-Grabar",
+    "h": "<b>Grabar</b>.",
+    "d": "Queda pendiente la emisión del DTE (guía y factura).",
+    "set": {
+     "msg": "Entrega 80000142 grabada"
+    },
+    "tc": "VL02N"
+   },
+   {
+    "screen": "easy",
+    "target": "tcode",
+    "h": "Emitir el <b>DTE</b> (guía de despacho y factura) según el proceso de facturación (MAN-SD-03).",
+    "d": "",
+    "set": {
+     "tcode": "VF01"
+    }
+   }
+  ]
  }
 ]

@@ -60,6 +60,14 @@ function render(s){
                       <span class="fd">${n.ic||''}</span>${n.t}</div>`).join('')}
                     ${Array.from({length:Math.max(0,22-(r.nodos||[]).length)},()=>'<div class="tn"></div>').join('')}
                     <div class="grip">⋮</div></div><div class="rp"></div></div>`;
+  case 'split':  return `<div class="split"><div class="lp">${(r.nodos||[]).map(n=>`<div class="tn${n.sel?' sel':''}" data-t="nd-${n.t}" style="padding-left:${10+(n.lv||0)*18}px">
+                    <span class="ar">${n.ar||''}</span><span class="fd">${n.ic||'🗀'}</span>${n.t}</div>`).join('')}
+                    ${Array.from({length:Math.max(0,(r.min||24)-(r.nodos||[]).length)},()=>'<div class="tn"></div>').join('')}</div>
+                    <div class="rpn"><div class="ptit">${r.titulo||''}</div>
+                    <div class="ptb">${(r.botones||[]).map(b=>typeof b==='string'?`<span class="gb">${b}</span>`:`<span class="gb" ${b.k?`data-t="${b.k}"`:''}>${b.t}</span>`).join('')}</div>
+                    ${r.cols?C.alv(r.cols,r.rows||[],r.id,r.amin||6):''}
+                    ${(r.menu&&r.menu.length)?`<div class="pmenu">${r.menu.map(m=>`<div data-t="mi-${m}">${m}</div>`).join('')}</div>`:''}
+                    <div class="pdet"></div></div></div>`;
   case 'cmdbar': return `<div class="cmdbar" data-t="${r.id||'cmdbar'}"><span class="wide"></span>
                     ${(r.btn||[]).map(b=>`<span class="pb" data-t="btn-${b}">${b}</span>`).join('')}</div>`;
   case 'sub':    return `<div class="sect" style="padding:6px 12px;display:flex;gap:9px;align-items:center">
@@ -76,9 +84,9 @@ function render(s){
    ofi: oficina de ventas · mon: moneda local · alm: almacenes [principal, secundario, otro]   */
 const SOCS={
  CL11:{gv:'CL1',n:'DISTRIBUIDORA PORTLAND S.A.',c:'DISTRIBUIDORA PORTLAND',r:'Distribuidora Portland',m:'Portland Chile',cen:'CLD1',ofi:'CLO1',mon:'CLP',p:'Chile',
-       alm:['EC01 PLANTA LA GRANJA','EC02 PLANTA SAN ANTONIO','BE01 WAREHOUSING (STGO.)'],ewm:1},
+       alm:['EWM1 PLANTA LA GRANJA','EWM2 PLANTA SAN ANTONIO','BE01 WAREHOUSING (STGO.)'],ewm:1},
  CL12:{gv:'CL2',n:'EPOXA S.A.',c:'EPOXA',r:'EPOXA',m:'Epoxa Chile',cen:'CLD2',ofi:'CLO2',mon:'CLP',p:'Chile',
-       alm:['EC01 PLANTA LA GRANJA','EC02 PLANTA SAN ANTONIO','BE01 WAREHOUSING (STGO.)'],ewm:1},
+       alm:['EWM1 PLANTA LA GRANJA','EWM2 PLANTA SAN ANTONIO','BE01 WAREHOUSING (STGO.)'],ewm:1},
  CL13:{gv:'CL3',n:'PORTLAND TERMINALES MARITIMOS SPA',c:'PORTLAND TERMINALES MARITIMOS',r:'PTM',m:'PTM Chile',cen:'CLD3',ofi:'CLO3',mon:'CLP',p:'Chile',alm:null},
  CL14:{gv:'CL4',n:'PEREZ & JACARD S.A',c:'PEREZ & JACARD',r:'Perez & Jacard',m:'Perez&Jacard Chile',cen:'CLD4',ofi:'CLO4',mon:'CLP',p:'Chile',alm:null},
  CL15:{gv:'CL5',n:'DP NOVICIADO S.A',c:'DP NOVICIADO',r:'DP Noviciado',m:'DP Noviciado Chile',cen:'CLD5',ofi:'CLO5',mon:'CLP',p:'Chile',alm:null},
@@ -119,7 +127,7 @@ function remapDeep(o,f){
 
 /* transacción que se muestra en el campo de comandos según la pantalla */
 const SCRTX={mm01ini:'MM01',mm01vistas:'MM01',mm01:'MM01',migo:'MIGO',miro:'MIRO',me21n:'ME21N',me21npos:'ME21N',bp:'BP',bpseg:'BP',edoc:'EDOC_COCKPIT',f110:'F110',f110prop:'F110',md04:'MD04',vl06o:'VL06O',
- mi01:'MI01',mmbe:'MMBE',mm01niv:'MM01',vlres:'VL02N',vfres:'VF01'};
+ mi01:'MI01',mmbe:'MMBE',mm01niv:'MM01',vl31n:'VL31N',vl31pos:'VL31N',huemb:'VL31N',ewmsel:'/SCWM/MON',ewmmon:'/SCWM/MON',ewmprd:'/SCWM/PRDI',ewmwt:'/SCWM/MON',ewmconf:'/SCWM/TO_CONF',rf:'/SCWM/RFUI',vlres:'VL02N',vfres:'VF01'};
 /* ===== motor de guía ===== */
 let PASOS=[],nav=[],cur=-1,last='';
 function boot(G){
@@ -137,7 +145,7 @@ function boot(G){
  document.title=G.tx+' · '+G.titulo+' — Simulador SAP Portland';
  document.getElementById('h1').textContent=G.titulo;
  const SS=SOCS[S||F];
- document.getElementById('sub').innerHTML=G.tx+' · '+G.modulo+'<br>'+(G.sub||'')+'<br><b>'+(S||F)+' · '+SS.n+'</b>'+(SS.ewm?'<br>⚠️ Bodegas propias en SAP EWM: algunos pasos de almacén cambian.':'')+(!SS.alm?'<br>⚠️ Sin almacenes definidos en el maestro de parámetros.':'');
+ document.getElementById('sub').innerHTML=G.tx+' · '+G.modulo+'<br>'+(G.sub||'')+'<br><b>'+(S||F)+' · '+SS.n+'</b>'+(SS.ewm?'<br>⚠️ Bodegas propias en SAP EWM: algunos pasos de almacén cambian.':'')+(!SS.alm?'<br>⚠️ Sin almacenes definidos en el maestro de parámetros.':'')+((G.modulo==='WMS'&&S&&S!=='CL11'&&S!=='CL12')?'<br>⚠️ Procesos WMS sólo para CL11 y CL12 (EWM1 La Granja · EWM2 San Antonio).':'');
  PASOS=G.pasos; const box=document.getElementById('list'); let k=0;
  PASOS.forEach(s=>{
   if(s.g){box.appendChild(E(`<div class="gr">${s.g}</div>`));return;}
@@ -146,7 +154,7 @@ function boot(G){
   d.innerHTML=`<div class="n">${i+1}</div><div>${s.h}</div>`;
   d.onclick=()=>go(i); box.appendChild(d); nav.push(s);
  });
- go(0);
+ go(window.PASO0||0);
 }
 function go(i){
  i=Math.max(0,Math.min(nav.length-1,i)); cur=i;

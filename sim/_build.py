@@ -41,9 +41,9 @@ def build():
     mandir = os.path.join(ROOT, 'Manuales_v2')
     pdfs = {f.split('_')[0]: f for f in sorted(os.listdir(mandir)) if f.endswith('.pdf')}
     def tit(f): return f.split('_', 1)[1].rsplit('.', 1)[0].replace('_', ' ')
-    def modu(c): return 'Cross' if c.startswith('MAN-MD') else c.split('-')[1]
+    def modu(c): return 'Cross' if c.startswith('MAN-MD') else ('WMS' if '-WM-' in c else c.split('-')[1])
     data = []
-    for c in sorted(pdfs, key=lambda c: ['MD','MM','SD','FI'].index(c.split('-')[1]) * 100 + int(c.split('-')[-1])):
+    for c in sorted(pdfs, key=lambda c: ['MD','MM','WM','SD','FI'].index(c.split('-')[1]) * 100 + int(c.split('-')[-1])):
         gs = [s for s in specs if s.get('man') == c]
         if not gs:
             data.append({'pdf': 'Manuales_v2/' + pdfs[c], 'man': c, 'tx': '—', 'titulo': tit(pdfs[c]),
@@ -51,7 +51,8 @@ def build():
         for s in gs:
             data.append({'pdf': 'Manuales_v2/' + pdfs[c], 'man': c, 'tx': s['tx'], 'titulo': s['titulo'],
                          'modulo': s['modulo'], 'familia': c, 'estado': 'simulado',
-                         'guia': 'sim/%s.html' % s['slug']})
+                         'guia': 'sim/%s.html' % s['slug'], 'sub': s.get('sub', ''),
+                         'pasos': len([p for p in s['pasos'] if 'screen' in p])})
     h = re.sub(r'const DATA = \[[\s\S]*?\n\];',
                'const DATA = ' + json.dumps(data, ensure_ascii=False, indent=1) + ';', h, count=1)
     h = re.sub(r"\['Pasos interactivos',\d+", "['Pasos interactivos',%d" % npasos, h)

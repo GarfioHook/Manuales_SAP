@@ -103,3 +103,18 @@ box-shadow:0 1px 3px rgba(0,0,0,.35)}.badge.cr{background:var(--err)}
 
 .hl2{outline:2px dashed #d97706!important;outline-offset:2px}
 .badge.b2{background:#d97706}
+
+.split{display:flex;border-top:1px solid var(--line);min-height:470px;background:#fff}
+.split .lp{flex:0 0 30%;border-right:2px solid #c8ced4;padding-top:4px}
+.split .tn{height:23px;display:flex;align-items:center;gap:6px;border-bottom:1px solid #f3f3f3;font-size:13px;white-space:nowrap;overflow:hidden}
+.split .tn.sel{background:#fbf3c7}
+.split .tn .ar{color:#5b738b;width:10px;display:inline-block}
+.split .tn .fd{color:#8696a9}
+.split .rpn{flex:1;position:relative;padding:8px 10px;min-width:0;overflow:auto}
+.split .ptit{font-size:13.5px;margin-bottom:6px}
+.split .ptb{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.split .ptb .gb{height:24px;min-width:0;padding:0 9px;font-size:12.5px}
+.split .pmenu{position:absolute;top:58px;right:30px;background:#fff;border:1px solid #9aa5b1;box-shadow:0 3px 10px rgba(0,0,0,.2);z-index:5;min-width:240px}
+.split .pmenu div{padding:7px 14px;font-size:13px;border-bottom:1px solid #f0f0f0}
+.split .pdet{border-top:2px solid #c8ced4;margin-top:12px;min-height:120px}
+.rf .row{margin:3px 0}
